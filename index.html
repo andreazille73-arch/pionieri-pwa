@@ -77,13 +77,24 @@
       text-align: center;
       line-height: 1.25;
     }
+    .total-box {
+      background: #eff6ff;
+      border: 1px solid #bfdbfe;
+      color: #1e3a8a;
+      border-radius: 8px;
+      padding: 6px 10px;
+      font-size: 12px;
+      font-weight: 700;
+      text-align: center;
+      margin-bottom: 8px;
+    }
     .add-form {
       display: grid;
-      grid-template-columns: 1fr auto auto;
+      grid-template-columns: minmax(0, 1.35fr) auto auto;
       gap: 6px;
       margin-bottom: 10px;
     }
-    .add-form input { min-width: 0; }
+    .add-form input, .add-form select { min-width: 0; }
     .section-title {
       font-size: 11px;
       letter-spacing: 0.05em;
@@ -146,6 +157,7 @@
 
     <main class="card">
       <h1 id="pageTitle">Pionieri Ausiliari del mese di Gennaio 2027</h1>
+      <div id="totalBox" class="total-box">Totale Pionieri: 0 (0 ore) · Da approvare: 0</div>
 
       <form id="addForm" class="add-form">
         <input id="nameInput" type="text" placeholder="Nome e cognome" autocomplete="off" />
@@ -169,6 +181,7 @@
     const STORAGE_PREFIX = "pionieri_ausiliari_v1_";
     const monthInput = document.getElementById("monthInput");
     const pageTitle = document.getElementById("pageTitle");
+    const totalBox = document.getElementById("totalBox");
     const approvedList = document.getElementById("approvedList");
     const pendingList = document.getElementById("pendingList");
 
@@ -289,6 +302,11 @@
       pageTitle.textContent = `Pionieri Ausiliari del mese di ${formatMonthLabel(monthInput.value)}`;
       renderSection(approvedList, state.approved, "approved");
       renderSection(pendingList, state.pending, "pending");
+
+      const approvedCount = state.approved.length;
+      const pendingCount = state.pending.length;
+      const approvedHours = state.approved.reduce((sum, p) => sum + (Number(p.hours) || 0), 0);
+      totalBox.textContent = `Totale Pionieri: ${approvedCount} (${approvedHours} ore) · Da approvare: ${pendingCount}`;
     }
 
     function download(content, filename, mime) {
@@ -348,11 +366,14 @@
       const { jsPDF } = window.jspdf;
       const doc = new jsPDF({ unit: "pt", format: "a4" });
       const label = formatMonthLabel(monthInput.value);
+      const approvedHours = state.approved.reduce((sum, p) => sum + (Number(p.hours) || 0), 0);
 
       doc.setFontSize(15);
       doc.text(`Pionieri Ausiliari — ${label}`, 40, 48);
+      doc.setFontSize(11);
+      doc.text(`Totale Pionieri: ${state.approved.length} (${approvedHours} ore) · Da approvare: ${state.pending.length}`, 40, 66);
 
-      let y = 80;
+      let y = 96;
       const sections = [
         { title: "Pionieri", items: state.approved },
         { title: "Da approvare", items: state.pending }
