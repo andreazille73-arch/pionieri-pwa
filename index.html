@@ -2,7 +2,7 @@
 <html lang="it">
 <head>
   <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover" />
   <title>Pionieri Ausiliari</title>
   <link rel="manifest" href="./manifest.webmanifest" />
   <style>
@@ -15,13 +15,17 @@
       --border: #e5e7eb;
     }
     * { box-sizing: border-box; }
+    html, body {
+      overflow-x: hidden;
+      -webkit-text-size-adjust: 100%;
+    }
     body {
       margin: 0;
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       background: var(--bg);
       color: var(--text);
       padding: 8px;
-      font-size: 13px;
+      font-size: 14px;
     }
     .wrap {
       max-width: 560px;
@@ -38,7 +42,7 @@
     .bar {
       display: flex;
       flex-wrap: wrap;
-      gap: 5px;
+      gap: 6px;
       align-items: center;
     }
     .bar + .bar { margin-top: 6px; }
@@ -47,12 +51,15 @@
       background: #fff;
       color: var(--text);
       border-radius: 8px;
-      padding: 5px 8px;
-      font-size: 12px;
+      padding: 6px 9px;
+      font-size: 16px;
       line-height: 1.2;
       font-weight: 600;
     }
-    button, .btn-label { cursor: pointer; }
+    button, .btn-label {
+      font-size: 13px;
+      cursor: pointer;
+    }
     button.primary {
       background: var(--primary);
       color: #fff;
@@ -63,14 +70,6 @@
       border-color: var(--primary);
       color: var(--primary);
     }
-    .badge {
-      background: #f3f4f6;
-      color: #374151;
-      border-radius: 8px;
-      padding: 5px 8px;
-      font-size: 12px;
-      font-weight: 700;
-    }
     h1 {
       margin: 0 0 8px;
       font-size: 16px;
@@ -80,7 +79,7 @@
     .add-form {
       display: grid;
       grid-template-columns: 1fr auto auto;
-      gap: 5px;
+      gap: 6px;
       margin-bottom: 10px;
     }
     .add-form input { min-width: 0; }
@@ -129,13 +128,11 @@
   <div class="wrap">
     <div class="toolbar">
       <div class="bar">
-        <select id="yearInput" aria-label="Anno"></select>
-        <input id="monthInput" type="month" aria-label="Mese" />
-        <span id="monthBadge" class="badge">Gen 2027</span>
+        <input id="monthInput" type="month" aria-label="Mese e anno" />
         <button id="copyPrevBtn" type="button">Copia prec.</button>
+        <button id="sharePdfBtn" type="button" class="primary">Invia PDF</button>
       </div>
       <div class="bar">
-        <button id="sharePdfBtn" type="button" class="primary">Invia PDF</button>
         <button id="csvBtn" type="button">CSV</button>
         <button id="jsonBtn" type="button">JSON</button>
         <label class="btn-label">
@@ -170,32 +167,15 @@
   <script>
     const STORAGE_PREFIX = "pionieri_ausiliari_v1_";
     const monthInput = document.getElementById("monthInput");
-    const yearInput = document.getElementById("yearInput");
     const pageTitle = document.getElementById("pageTitle");
-    const monthBadge = document.getElementById("monthBadge");
     const approvedList = document.getElementById("approvedList");
     const pendingList = document.getElementById("pendingList");
 
     let state = { approved: [], pending: [] };
 
-    function initSelectors() {
+    function initMonth() {
       const now = new Date();
-      const defaultMonth = `${now.getFullYear() + 1}-01`;
-      monthInput.value = defaultMonth;
-      for (let y = 2024; y <= 2032; y++) {
-        const opt = document.createElement("option");
-        opt.value = String(y);
-        opt.textContent = String(y);
-        yearInput.appendChild(opt);
-      }
-      syncYear(monthInput.value);
-    }
-
-    function syncYear(ym) {
-      const year = (ym || "").split("-")[0];
-      if (year && yearInput.querySelector(`option[value="${year}"]`)) {
-        yearInput.value = year;
-      }
+      monthInput.value = `${now.getFullYear() + 1}-01`;
     }
 
     function storageKey(ym = monthInput.value) {
@@ -223,22 +203,10 @@
       const [y, m] = (ym || "2027-01").split("-").map(Number);
       const d = new Date(y, (m || 1) - 1, 1);
       const full = d.toLocaleDateString("it-IT", { month: "long", year: "numeric" });
-      const short = d.toLocaleDateString("it-IT", { month: "short", year: "numeric" });
-      return {
-        full: full.charAt(0).toUpperCase() + full.slice(1),
-        short: short.charAt(0).toUpperCase() + short.slice(1).replace(".", "")
-      };
+      return full.charAt(0).toUpperCase() + full.slice(1);
     }
 
     function onMonthChange() {
-      syncYear(monthInput.value);
-      loadState();
-      render();
-    }
-
-    function onYearChange() {
-      const [, m] = monthInput.value.split("-");
-      monthInput.value = `${yearInput.value}-${m || "01"}`;
       loadState();
       render();
     }
@@ -317,9 +285,7 @@
     }
 
     function render() {
-      const labels = formatMonthLabel(monthInput.value);
-      pageTitle.textContent = `Pionieri Ausiliari del mese di ${labels.full}`;
-      monthBadge.textContent = labels.short;
+      pageTitle.textContent = `Pionieri Ausiliari del mese di ${formatMonthLabel(monthInput.value)}`;
       renderSection(approvedList, state.approved, "approved");
       renderSection(pendingList, state.pending, "pending");
     }
@@ -362,10 +328,7 @@
       r.onload = () => {
         try {
           const d = JSON.parse(r.result);
-          if (d.month) {
-            monthInput.value = d.month;
-            syncYear(d.month);
-          }
+          if (d.month) monthInput.value = d.month;
           state = {
             approved: (d.approved || []).map(normalizePerson).filter((p) => p.name),
             pending: (d.pending || []).map(normalizePerson).filter((p) => p.name)
@@ -383,10 +346,10 @@
     function buildPdfDoc() {
       const { jsPDF } = window.jspdf;
       const doc = new jsPDF({ unit: "pt", format: "a4" });
-      const labels = formatMonthLabel(monthInput.value);
+      const label = formatMonthLabel(monthInput.value);
 
       doc.setFontSize(15);
-      doc.text(`Pionieri Ausiliari — ${labels.full}`, 40, 48);
+      doc.text(`Pionieri Ausiliari — ${label}`, 40, 48);
 
       let y = 80;
       const sections = [
@@ -481,15 +444,13 @@
     document.getElementById("csvBtn").addEventListener("click", exportCsv);
     document.getElementById("jsonBtn").addEventListener("click", exportJson);
     document.getElementById("importInput").addEventListener("change", importJson);
-
     monthInput.addEventListener("change", onMonthChange);
-    yearInput.addEventListener("change", onYearChange);
 
     if ("serviceWorker" in navigator) {
       window.addEventListener("load", () => navigator.serviceWorker.register("./sw.js"));
     }
 
-    initSelectors();
+    initMonth();
     loadState();
     render();
   </script>
