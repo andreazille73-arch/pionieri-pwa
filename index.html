@@ -363,6 +363,88 @@
       window.addEventListener("load", () => navigator.serviceWorker.register("./sw.js").catch(() => {}));
     }
     render();
-  </script>
+  </script><!-- Pulsante da inserire accanto a PDF 1/1 -->
+<button id="btn-invia-pdf" type="button">Invia PDF</button>
+
+<script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js"></script>
+<script>
+(() => {
+  const btn = document.getElementById("btn-invia-pdf");
+  if (!btn) return;
+
+  function raccogliRigheMese() {
+    const righe = [];
+    document.querySelectorAll("table tr, .row, [data-nome]").forEach((el) => {
+      const cells = el.querySelectorAll("td");
+      if (cells.length >= 2) {
+        const nome = (cells[0].innerText || "").trim();
+        const ore = (cells[1].innerText || "").replace(/\s+/g, " ").trim();
+        if (nome && nome.toLowerCase() !== "nome") {
+          righe.push({ nome, ore });
+        }
+      }
+    });
+    return righe;
+  }
+
+  btn.addEventListener("click", async () => {
+    try {
+      if (!window.jspdf || !window.jspdf.jsPDF) {
+        window.print();
+        return;
+      }
+
+      const { jsPDF } = window.jspdf;
+      const doc = new jsPDF({ unit: "pt", format: "a4" });
+
+      const titolo =
+        (document.querySelector("h1, h2")?.innerText || "Pionieri Ausiliari").trim();
+      const righe = raccogliRigheMese();
+
+      doc.setFontSize(15);
+      doc.text(titolo, 40, 50);
+
+      doc.setFontSize(11);
+      let y = 80;
+      if (righe.length === 0) {
+        doc.text("Nessun nominativo presente nel mese selezionato.", 40, y);
+      } else {
+        righe.forEach((r, idx) => {
+          if (y > 760) {
+            doc.addPage();
+            y = 50;
+          }
+          doc.text(`${idx + 1}. ${r.nome}  —  ${r.ore}`, 40, y);
+          y += 20;
+        });
+      }
+
+      const nomeFile = `${titolo.toLowerCase().replace(/[^a-z0-9]+/gi, "-")}.pdf`;
+      const blob = doc.output("blob");
+      const file = new File([blob], nomeFile, { type: "application/pdf" });
+
+      if (navigator.canShare && navigator.canShare({ files: [file] })) {
+        await navigator.share({
+          title: titolo,
+          files: [file]
+        });
+      } else {
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = nomeFile;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        setTimeout(() => URL.revokeObjectURL(url), 4000);
+      }
+    } catch (err) {
+      if (err && err.name !== "AbortError") {
+        window.print();
+      }
+    }
+  });
+})();
+</script>
 </body>
 </html>
