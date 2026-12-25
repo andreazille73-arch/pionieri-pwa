@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="Pionieri" />
+  <meta name="theme-color" content="#1d4ed8" />
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="apple-touch-icon" href="icons/icon-192.png" />
+  <title>Pionieri Ausiliari del mese</title>
+  <style>
+    :root {
+      --bg: #f6f7f9;
+      --card: #ffffff;
+      --text: #111827;
+      --muted: #6b7280;
+      --line: #e5e7eb;
+      --accent: #1d4ed8;
+      --accent-soft: #eff6ff;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: env(safe-area-inset-top) 12px calc(env(safe-area-inset-bottom) + 24px);
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+    }
+    .app { max-width: 720px; margin: 0 auto; }
+    .toolbar {
+      position: sticky; top: 0; z-index: 10;
+      background: rgba(246, 247, 249, 0.94);
+      backdrop-filter: blur(8px);
+      padding: 10px 0;
+      display: flex; flex-wrap: wrap; gap: 6px; align-items: center;
+      border-bottom: 1px solid var(--line);
+    }
+    .date-controls { display: inline-flex; flex-wrap: wrap; gap: 4px; align-items: center; }
+    select, input[type="month"], input[type="text"], button {
+      border: 1px solid #d1d5db; border-radius: 10px;
+      background: var(--card); color: var(--text);
+      font-size: 14px; padding: 7px 10px;
+    }
+    button { font-weight: 600; cursor: pointer; }
+    button.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+    button.small { padding: 5px 8px; font-size: 12px; border-radius: 8px; }
+    button.active { background: var(--accent-soft); border-color: var(--accent); color: var(--accent); }
+
+    .sheet {
+      background: var(--card); margin-top: 12px; padding: 16px;
+      border-radius: 14px; border: 1px solid var(--line);
+    }
+    h1 { margin: 0 0 12px; font-size: 17px; text-align: center; }
+    h2 { margin: 16px 0 6px; font-size: 12px; text-transform: uppercase; color: var(--muted); letter-spacing: 0.4px; }
+
+    .add-row { display: flex; gap: 8px; margin-bottom: 10px; }
+    .add-row input { flex: 1; min-width: 0; font-size: 15px; }
+
+    table { width: 100%; border-collapse: collapse; }
+    th, td { border-bottom: 1px solid var(--line); padding: 7px 6px; font-size: 14px; vertical-align: middle; }
+    th { text-align: left; color: var(--muted); font-size: 12px; }
+    .hours-group { display: inline-flex; gap: 4px; }
+    .actions { white-space: nowrap; text-align: right; }
+
+    .summary {
+      display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px;
+      margin-top: 8px; padding: 9px 12px; background: #f9fafb; border-radius: 10px;
+      font-size: 13px; font-weight: 600;
+    }
+    .total {
+      margin-top: 12px; padding-top: 10px; border-top: 2px solid var(--text);
+      display: flex; justify-content: space-between; font-weight: 700;
+    }
+    .muted { color: var(--muted); font-size: 12px; font-weight: 500; }
+
+    @media print {
+      @page { size: A4 portrait; margin: 8mm; }
+      body { background: #fff; padding: 0; }
+      .toolbar, .add-row, .no-print { display: none !important; }
+      .sheet { border: none; border-radius: 0; margin: 0; padding: 0; break-inside: avoid; }
+      h1 { font-size: 13px; margin: 0 0 6px; }
+      h2 { font-size: 10px; margin: 8px 0 4px; color: #000; }
+      th, td { padding: 2.5px 4px; font-size: 9.5px; border-color: #9ca3af; }
+      .summary, .total { background: none; padding: 4px 6px; margin-top: 4px; font-size: 9.5px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <div class="toolbar">
+      <div class="date-controls">
+        <button type="button" onclick="stepYear(-1)">−A</button>
+        <select id="yearInput" aria-label="Anno"></select>
+        <button type="button" onclick="stepYear(1)">+A</button>
+        <button type="button" onclick="stepMonth(-1)">◀</button>
+        <input type="month" id="monthInput" aria-label="Mese" />
+        <button type="button" onclick="stepMonth(1)">▶</button>
+      </div>
+      <button type="button" onclick="goDefault()">Gen 2027</button>
+      <button type="button" onclick="copyPrev()">Copia prec.</button>
+      <button class="primary" type="button" onclick="exportPdf()">PDF 1/1</button>
+      <button type="button" onclick="exportCsv()">CSV</button>
+      <button type="button" onclick="exportJson()">JSON</button>
+      <button type="button" onclick="document.getElementById('jsonFile').click()">Importa</button>
+      <input type="file" id="jsonFile" accept="application/json" hidden onchange="importJson(event)" />
+      <button type="button" onclick="resetMonth()">Svuota</button>
+    </div>
+
+    <div class="sheet">
+      <h1 id="sheetTitle">Pionieri Ausiliari del mese</h1>
+
+      <div class="add-row">
+        <input id="nameInput" type="text" placeholder="Nome e cognome..." autocomplete="off" />
+        <select id="sectionInput" aria-label="Sezione">
+          <option value="approved">Pionieri</option>
+          <option value="pending">Da approvare</option>
+        </select>
+        <button class="primary" type="button" onclick="addPerson()">Aggiungi</button>
+      </div>
+
+      <h2>Pionieri</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Nome</th>
+            <th style="width:116px;">Ore</th>
+            <th class="no-print" style="width:84px;text-align:right;">Azioni</th>
+          </tr>
+        </thead>
+        <tbody id="approvedBody"></tbody>
+      </table>
+      <div class="summary" id="approvedSummary"></div>
+
+      <h2>Da approvare</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Nome</th>
+            <th style="width:116px;">Ore</th>
+            <th class="no-print" style="width:84px;text-align:right;">Azioni</th>
+          </tr>
+        </thead>
+        <tbody id="pendingBody"></tbody>
+      </table>
+      <div class="summary" id="pendingSummary"></div>
+
+      <div class="total" id="grandTotal"></div>
+    </div>
+  </div>
+
+  <script>
+    const PREFIX = "pionieri_app_v1_";
+    const DEFAULT_MONTH = "2027-01";
+    const monthInput = document.getElementById("monthInput");
+    const yearInput = document.getElementById("yearInput");
+
+    function populateYears(target) {
+      const minY = Math.min(2025, target || 2025);
+      const maxY = Math.max(2032, target || 2032);
+      yearInput.innerHTML = "";
+      for (let y = minY; y <= maxY; y++) {
+        const o = document.createElement("option");
+        o.value = String(y);
+        o.textContent = String(y);
+        yearInput.appendChild(o);
+      }
+    }
+
+    function syncYear(ym) {
+      const y = Number((ym || DEFAULT_MONTH).split("-")[0]);
+      if (!y) return;
+      if (![...yearInput.options].some(o => Number(o.value) === y)) populateYears(y);
+      yearInput.value = String(y);
+    }
+
+    populateYears(2027);
+    monthInput.value = DEFAULT_MONTH;
+    syncYear(DEFAULT_MONTH);
+
+    function keyFor(ym) { return PREFIX + ym; }
+    function loadState(ym) {
+      try {
+        const raw = localStorage.getItem(keyFor(ym));
+        if (raw) return JSON.parse(raw);
+      } catch (_) {}
+      return { approved: [], pending: [] };
+    }
+    let state = loadState(monthInput.value);
+    function saveState() { localStorage.setItem(keyFor(monthInput.value), JSON.stringify(state)); }
+
+    function shiftMonth(ym, d) {
+      const [y, m] = (ym || DEFAULT_MONTH).split("-").map(Number);
+      const dt = new Date(Date.UTC(y || 2027, (m || 1) - 1 + d, 1));
+      return `${dt.getUTCFullYear()}-${String(dt.getUTCMonth() + 1).padStart(2, "0")}`;
+    }
+    function stepMonth(d) { monthInput.value = shiftMonth(monthInput.value, d); onMonthChange(); }
+    function stepYear(d) {
+      const [y, m] = (monthInput.value || DEFAULT_MONTH).split("-").map(Number);
+      monthInput.value = `${(y || 2027) + d}-${String(m || 1).padStart(2, "0")}`;
+      onMonthChange();
+    }
+    function goDefault() { monthInput.value = DEFAULT_MONTH; onMonthChange(); }
+    function onMonthChange() {
+      if (!monthInput.value) monthInput.value = DEFAULT_MONTH;
+      syncYear(monthInput.value);
+      state = loadState(monthInput.value);
+      render();
+    }
+    function onYearChange() {
+      const m = (monthInput.value || DEFAULT_MONTH).split("-")[1] || "01";
+      monthInput.value = `${yearInput.value}-${m}`;
+      state = loadState(monthInput.value);
+      render();
+    }
+
+    function copyPrev() {
+      const prev = shiftMonth(monthInput.value, -1);
+      const prevState = loadState(prev);
+      if (!(prevState.approved?.length || prevState.pending?.length)) {
+        alert(`Nessun nominativo in ${prev}.`);
+        return;
+      }
+      if (!confirm(`Copiare i nominativi da ${prev} in ${monthInput.value} (ore azzerate)?`)) return;
+      const reset = arr => (arr || []).map(p => ({ id: String(Date.now() + Math.random()), name: p.name, hours: null }));
+      state = { approved: reset(prevState.approved), pending: reset(prevState.pending) };
+      saveState(); render();
+    }
+
+    function addPerson() {
+      const inp = document.getElementById("nameInput");
+      const sec = document.getElementById("sectionInput").value;
+      const name = inp.value.trim();
+      if (!name) return;
+      state[sec].push({ id: String(Date.now() + Math.random()), name, hours: null });
+      inp.value = "";
+      saveState(); render();
+    }
+    function setHours(sec, id, h) {
+      const p = state[sec].find(x => x.id === id);
+      if (!p) return;
+      p.hours = p.hours === h ? null : h;
+      saveState(); render();
+    }
+    function movePerson(sec, id) {
+      const i = state[sec].findIndex(x => x.id === id);
+      if (i === -1) return;
+      const [p] = state[sec].splice(i, 1);
+      state[sec === "approved" ? "pending" : "approved"].push(p);
+      saveState(); render();
+    }
+    function removePerson(sec, id) {
+      state[sec] = state[sec].filter(x => x.id !== id);
+      saveState(); render();
+    }
+    function resetMonth() {
+      if (!confirm("Svuotare il mese selezionato?")) return;
+      state = { approved: [], pending: [] };
+      saveState(); render();
+    }
+
+    function stats(list) {
+      const count = list.length;
+      const hours = list.reduce((s, p) => s + (p.hours === 15 || p.hours === 30 ? p.hours : 0), 0);
+      const c15 = list.filter(p => p.hours === 15).length;
+      const c30 = list.filter(p => p.hours === 30).length;
+      return { count, hours, c15, c30 };
+    }
+
+    function formatTitle(ym) {
+      const [y, m] = (ym || DEFAULT_MONTH).split("-").map(Number);
+      const label = new Intl.DateTimeFormat("it-IT", { month: "long", year: "numeric", timeZone: "UTC" })
+        .format(new Date(Date.UTC(y || 2027, (m || 1) - 1, 1)));
+      return "Pionieri Ausiliari del mese di " + label.charAt(0).toUpperCase() + label.slice(1);
+    }
+
+    function esc(s) {
+      return s.replace(/[&<>"']/g, c => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[c]));
+    }
+
+    function renderSec(sec, bodyId, sumId) {
+      const body = document.getElementById(bodyId);
+      const list = state[sec];
+      body.innerHTML = list.length ? "" : '<tr><td colspan="3" class="muted">Nessun nominativo</td></tr>';
+      for (const p of list) {
+        const tr = document.createElement("tr");
+        tr.innerHTML = `
+          <td>${esc(p.name)}</td>
+          <td>
+            <div class="hours-group no-print">
+              <button type="button" class="small ${p.hours === 15 ? "active" : ""}" onclick="setHours('${sec}','${p.id}',15)">15</button>
+              <button type="button" class="small ${p.hours === 30 ? "active" : ""}" onclick="setHours('${sec}','${p.id}',30)">30</button>
+            </div>
+            <span class="print-only" style="display:none;">${p.hours ? p.hours + " h" : "—"}</span>
+          </td>
+          <td class="actions no-print">
+            <button type="button" class="small" onclick="movePerson('${sec}','${p.id}')">⇄</button>
+            <button type="button" class="small" onclick="removePerson('${sec}','${p.id}')">✕</button>
+          </td>`;
+        body.appendChild(tr);
+      }
+      const s = stats(list);
+      document.getElementById(sumId).innerHTML =
+        `<span>Totale: ${s.count} pionieri</span><span>${s.hours} ore <span class="muted">(${s.c15}×15, ${s.c30}×30)</span></span>`;
+    }
+
+    function render() {
+      const t = formatTitle(monthInput.value);
+      document.title = t;
+      document.getElementById("sheetTitle").textContent = t;
+      renderSec("approved", "approvedBody", "approvedSummary");
+      renderSec("pending", "pendingBody", "pendingSummary");
+      const a = stats(state.approved), p = stats(state.pending);
+      document.getElementById("grandTotal").innerHTML =
+        `<span>Complessivo: ${a.count + p.count} nominativi</span><span>${a.hours + p.hours} ore totali</span>`;
+      document.querySelectorAll(".print-only").forEach(el => el.style.display = "none");
+    }
+
+    function exportPdf() {
+      document.querySelectorAll(".hours-group").forEach(el => el.style.display = "none");
+      document.querySelectorAll(".print-only").forEach(el => el.style.display = "inline");
+      window.print();
+      setTimeout(() => {
+        document.querySelectorAll(".hours-group").forEach(el => el.style.display = "inline-flex");
+        document.querySelectorAll(".print-only").forEach(el => el.style.display = "none");
+      }, 400);
+    }
+
+    function download(content, name, type) {
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(new Blob([content], { type }));
+      a.download = name; a.click();
+    }
+    function exportCsv() {
+      const rows = [["Mese", "Sezione", "Nome", "Ore"]];
+      state.approved.forEach(p => rows.push([monthInput.value, "Pionieri", p.name, p.hours ?? ""]));
+      state.pending.forEach(p => rows.push([monthInput.value, "Da approvare", p.name, p.hours ?? ""]));
+      download(rows.map(r => r.map(v => `"${String(v).replace(/"/g, '""')}"`).join(",")).join("\n"), `pionieri_${monthInput.value}.csv`, "text/csv;charset=utf-8;");
+    }
+    function exportJson() {
+      download(JSON.stringify({ month: monthInput.value, ...state }, null, 2), `pionieri_${monthInput.value}.json`, "application/json");
+    }
+    function importJson(ev) {
+      const f = ev.target.files[0]; if (!f) return;
+      const r = new FileReader();
+      r.onload = () => {
+        try {
+          const d = JSON.parse(r.result);
+          if (d.month) { monthInput.value = d.month; syncYear(d.month); }
+          state = { approved: d.approved || [], pending: d.pending || [] };
+          saveState(); render();
+        } catch (_) { alert("JSON non valido."); }
+      };
+      r.readAsText(f); ev.target.value = "";
+    }
+
+    monthInput.addEventListener("change", onMonthChange);
+    yearInput.addEventListener("change", onYearChange);
+    document.getElementById("nameInput").addEventListener("keydown", e => { if (e.key === "Enter") addPerson(); });
+
+    if ("serviceWorker" in navigator) {
+      window.addEventListener("load", () => navigator.serviceWorker.register("./sw.js").catch(() => {}));
+    }
+    render();
+  </script>
+</body>
+</html>
