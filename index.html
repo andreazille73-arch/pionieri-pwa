@@ -2,12 +2,12 @@
 <html lang="it">
 <head>
   <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <title>Pionieri Ausiliari</title>
   <link rel="manifest" href="./manifest.webmanifest" />
   <style>
     :root {
-      --bg: #f5f7fb;
+      --bg: #f4f6fa;
       --card: #ffffff;
       --text: #111827;
       --muted: #6b7280;
@@ -20,48 +20,104 @@
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       background: var(--bg);
       color: var(--text);
-      padding: 16px;
+      padding: 8px;
+      font-size: 13px;
     }
-    .wrap { max-width: 780px; margin: 0 auto; display: grid; gap: 12px; }
+    .wrap {
+      max-width: 560px;
+      margin: 0 auto;
+      display: grid;
+      gap: 8px;
+    }
     .toolbar, .card {
       background: var(--card);
       border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 12px;
+      border-radius: 12px;
+      padding: 8px;
     }
-    .row-controls { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 8px; }
-    .row-controls:last-child { margin-bottom: 0; }
-    button, select, input[type="text"], input[type="month"] {
+    .bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+      align-items: center;
+    }
+    .bar + .bar { margin-top: 6px; }
+    button, select, input[type="text"], input[type="month"], .btn-label {
       border: 1px solid var(--border);
       background: #fff;
       color: var(--text);
-      border-radius: 10px;
-      padding: 8px 12px;
-      font-size: 15px;
-    }
-    button { cursor: pointer; font-weight: 600; }
-    button.primary { background: var(--primary); color: #fff; border-color: var(--primary); }
-    button.active { background: #dbeafe; border-color: var(--primary); color: var(--primary); }
-    h1 { margin: 0 0 12px; font-size: 22px; text-align: center; }
-    .add-form { display: grid; grid-template-columns: 1fr auto auto; gap: 8px; margin-bottom: 16px; }
-    .section-title {
+      border-radius: 8px;
+      padding: 5px 8px;
       font-size: 12px;
-      letter-spacing: 0.06em;
+      line-height: 1.2;
+      font-weight: 600;
+    }
+    button, .btn-label { cursor: pointer; }
+    button.primary {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+    button.active {
+      background: #dbeafe;
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+    .badge {
+      background: #f3f4f6;
+      color: #374151;
+      border-radius: 8px;
+      padding: 5px 8px;
+      font-size: 12px;
+      font-weight: 700;
+    }
+    h1 {
+      margin: 0 0 8px;
+      font-size: 16px;
+      text-align: center;
+      line-height: 1.25;
+    }
+    .add-form {
+      display: grid;
+      grid-template-columns: 1fr auto auto;
+      gap: 5px;
+      margin-bottom: 10px;
+    }
+    .add-form input { min-width: 0; }
+    .section-title {
+      font-size: 11px;
+      letter-spacing: 0.05em;
       text-transform: uppercase;
       color: var(--muted);
-      margin: 16px 0 8px;
+      margin: 10px 0 4px;
       font-weight: 700;
     }
     .person {
       display: grid;
       grid-template-columns: 1fr auto auto;
-      gap: 10px;
+      gap: 6px;
       align-items: center;
-      padding: 10px 4px;
+      padding: 6px 2px;
       border-bottom: 1px solid var(--border);
     }
-    .hours-group, .actions-group { display: flex; gap: 6px; }
-    .empty { color: var(--muted); font-size: 14px; padding: 8px 0; }
+    .person-name {
+      font-size: 13px;
+      line-height: 1.2;
+      word-break: break-word;
+    }
+    .hours-group, .actions-group {
+      display: flex;
+      gap: 4px;
+    }
+    .hours-group button, .actions-group button {
+      padding: 4px 7px;
+      font-size: 12px;
+    }
+    .empty {
+      color: var(--muted);
+      font-size: 12px;
+      padding: 6px 2px;
+    }
     @media print {
       .toolbar, .add-form, .actions-group { display: none !important; }
       body { background: #fff; padding: 0; }
@@ -72,23 +128,18 @@
 <body>
   <div class="wrap">
     <div class="toolbar">
-      <div class="row-controls">
-        <button id="prevYearBtn" type="button" title="Anno precedente">-A</button>
+      <div class="bar">
         <select id="yearInput" aria-label="Anno"></select>
-        <button id="nextYearBtn" type="button" title="Anno successivo">+A</button>
-        <button id="prevMonthBtn" type="button" title="Mese precedente">◀</button>
         <input id="monthInput" type="month" aria-label="Mese" />
-        <button id="nextMonthBtn" type="button" title="Mese successivo">▶</button>
-      </div>
-      <div class="row-controls">
-        <button id="monthBadgeBtn" type="button" disabled>Gen 2027</button>
+        <span id="monthBadge" class="badge">Gen 2027</span>
         <button id="copyPrevBtn" type="button">Copia prec.</button>
-        <button id="printPdfBtn" type="button" class="primary">PDF 1/1</button>
+      </div>
+      <div class="bar">
         <button id="sharePdfBtn" type="button" class="primary">Invia PDF</button>
         <button id="csvBtn" type="button">CSV</button>
         <button id="jsonBtn" type="button">JSON</button>
-        <label style="display:inline-flex;align-items:center;gap:6px;cursor:pointer;">
-          <span style="border:1px solid var(--border);border-radius:10px;padding:8px 12px;font-weight:600;">Importa</span>
+        <label class="btn-label">
+          Importa
           <input id="importInput" type="file" accept="application/json,.json" hidden />
         </label>
         <button id="clearBtn" type="button">Svuota</button>
@@ -121,7 +172,7 @@
     const monthInput = document.getElementById("monthInput");
     const yearInput = document.getElementById("yearInput");
     const pageTitle = document.getElementById("pageTitle");
-    const monthBadgeBtn = document.getElementById("monthBadgeBtn");
+    const monthBadge = document.getElementById("monthBadge");
     const approvedList = document.getElementById("approvedList");
     const pendingList = document.getElementById("pendingList");
 
@@ -156,8 +207,8 @@
         const raw = localStorage.getItem(storageKey());
         const parsed = raw ? JSON.parse(raw) : null;
         state = {
-          approved: Array.isArray(parsed?.approved) ? parsed.approved : [],
-          pending: Array.isArray(parsed?.pending) ? parsed.pending : []
+          approved: Array.isArray(parsed?.approved) ? parsed.approved.map(normalizePerson) : [],
+          pending: Array.isArray(parsed?.pending) ? parsed.pending.map(normalizePerson) : []
         };
       } catch (_) {
         state = { approved: [], pending: [] };
@@ -179,13 +230,6 @@
       };
     }
 
-    function shiftMonth(deltaMonths) {
-      const [y, m] = monthInput.value.split("-").map(Number);
-      const d = new Date(y, m - 1 + deltaMonths, 1);
-      monthInput.value = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}`;
-      onMonthChange();
-    }
-
     function onMonthChange() {
       syncYear(monthInput.value);
       loadState();
@@ -200,10 +244,10 @@
     }
 
     function normalizePerson(p) {
-      const hours = p.hours === 30 || p.hours === "30" ? 30 : 15;
+      const hours = Number(p?.hours ?? p?.ore) === 30 ? 30 : 15;
       return {
-        id: p.id || `${Date.now()}_${Math.random().toString(36).slice(2, 7)}`,
-        name: String(p.name || p.nome || "").trim(),
+        id: p?.id || `${Date.now()}_${Math.random().toString(36).slice(2, 7)}`,
+        name: String(p?.name || p?.nome || "").trim(),
         hours
       };
     }
@@ -223,6 +267,7 @@
         row.className = "person";
 
         const nameEl = document.createElement("div");
+        nameEl.className = "person-name";
         nameEl.textContent = person.name;
 
         const hoursGroup = document.createElement("div");
@@ -274,13 +319,13 @@
     function render() {
       const labels = formatMonthLabel(monthInput.value);
       pageTitle.textContent = `Pionieri Ausiliari del mese di ${labels.full}`;
-      monthBadgeBtn.textContent = labels.short;
+      monthBadge.textContent = labels.short;
       renderSection(approvedList, state.approved, "approved");
       renderSection(pendingList, state.pending, "pending");
     }
 
     function download(content, filename, mime) {
-      const blob = new Blob([content], { type: mime });
+      const blob = content instanceof Blob ? content : new Blob([content], { type: mime });
       const url = URL.createObjectURL(blob);
       const a = document.createElement("a");
       a.href = url;
@@ -340,10 +385,10 @@
       const doc = new jsPDF({ unit: "pt", format: "a4" });
       const labels = formatMonthLabel(monthInput.value);
 
-      doc.setFontSize(16);
-      doc.text(`Pionieri Ausiliari — ${labels.full}`, 40, 50);
+      doc.setFontSize(15);
+      doc.text(`Pionieri Ausiliari — ${labels.full}`, 40, 48);
 
-      let y = 84;
+      let y = 80;
       const sections = [
         { title: "Pionieri", items: state.approved },
         { title: "Da approvare", items: state.pending }
@@ -351,9 +396,9 @@
 
       sections.forEach((sec) => {
         if (y > 740) { doc.addPage(); y = 50; }
-        doc.setFontSize(13);
+        doc.setFontSize(12);
         doc.text(sec.title, 40, y);
-        y += 20;
+        y += 18;
 
         doc.setFontSize(11);
         if (!sec.items.length) {
@@ -365,7 +410,7 @@
         sec.items.forEach((p, i) => {
           if (y > 760) { doc.addPage(); y = 50; }
           doc.text(`${i + 1}. ${p.name} — ${p.hours} ore`, 52, y);
-          y += 19;
+          y += 18;
         });
         y += 12;
       });
@@ -432,21 +477,13 @@
       render();
     });
 
-    document.getElementById("prevYearBtn").addEventListener("click", () => shiftMonth(-12));
-    document.getElementById("nextYearBtn").addEventListener("click", () => shiftMonth(12));
-    document.getElementById("prevMonthBtn").addEventListener("click", () => shiftMonth(-1));
-    document.getElementById("nextMonthBtn").addEventListener("click", () => shiftMonth(1));
-    document.getElementById("printPdfBtn").addEventListener("click", () => sharePdf());
-    document.getElementById("sharePdfBtn").addEventListener("click", () => sharePdf());
+    document.getElementById("sharePdfBtn").addEventListener("click", sharePdf);
     document.getElementById("csvBtn").addEventListener("click", exportCsv);
     document.getElementById("jsonBtn").addEventListener("click", exportJson);
     document.getElementById("importInput").addEventListener("change", importJson);
 
     monthInput.addEventListener("change", onMonthChange);
     yearInput.addEventListener("change", onYearChange);
-    document.getElementById("nameInput").addEventListener("keydown", (e) => {
-      if (e.key === "Enter") document.getElementById("addForm").requestSubmit();
-    });
 
     if ("serviceWorker" in navigator) {
       window.addEventListener("load", () => navigator.serviceWorker.register("./sw.js"));
