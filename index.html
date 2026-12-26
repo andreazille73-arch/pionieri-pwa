@@ -50,24 +50,30 @@
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      gap: 16px;
-      padding: 8px 0 6px;
+      gap: 14px;
+      padding: 6px 0;
     }
-    .hero-card {
+    .home-stack {
+      display: grid;
+      gap: 12px;
+    }
+    .hero-card, .totals-card {
       background: var(--card);
       border: 1px solid var(--border);
       border-radius: 24px;
-      padding: 24px 18px 20px;
-      text-align: center;
+      padding: 20px 18px;
       box-shadow: 0 10px 28px rgba(15, 23, 42, 0.06);
+    }
+    .hero-card {
+      text-align: center;
       display: grid;
-      gap: 14px;
+      gap: 12px;
       justify-items: center;
     }
     .hero-logo {
-      width: 104px;
-      height: 104px;
-      border-radius: 24px;
+      width: 92px;
+      height: 92px;
+      border-radius: 22px;
       object-fit: cover;
       border: 1px solid var(--border);
       background: #fff;
@@ -85,24 +91,19 @@
     }
     .hero-title {
       margin: 0;
-      font-size: 22px;
+      font-size: 21px;
       line-height: 1.2;
       color: var(--primary-dark);
       letter-spacing: -0.02em;
-    }
-    .hero-sub {
-      margin: 0;
-      font-size: 13px;
-      color: var(--muted);
     }
     .month-picker-box {
       width: 100%;
       background: var(--primary-soft);
       border: 1px solid #bfdbfe;
       border-radius: 16px;
-      padding: 14px;
+      padding: 12px 14px;
       display: grid;
-      gap: 8px;
+      gap: 6px;
       text-align: left;
     }
     .month-picker-box label {
@@ -111,50 +112,72 @@
       color: var(--primary-dark);
     }
 
-    /* Totali grandi e ben visibili in Home */
-    .home-stats {
-      width: 100%;
+    /* Casella dedicata ai totali in Home */
+    .totals-card {
       display: grid;
-      grid-template-columns: 1.25fr 1fr;
-      gap: 10px;
+      gap: 12px;
+      background: linear-gradient(180deg, #ffffff 0%, #f8fbff 100%);
+      border-color: #cbd5e1;
     }
-    .stat-tile {
-      background: #f8fafc;
-      border: 1px solid #cbd5e1;
-      border-radius: 18px;
-      padding: 14px 12px;
-      display: grid;
-      gap: 4px;
-      text-align: center;
+    .totals-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
     }
-    .stat-tile.primary-stat {
-      background: var(--primary-soft);
-      border-color: #93c5fd;
-    }
-    .stat-label {
-      font-size: 11px;
+    .totals-heading {
+      margin: 0;
+      font-size: 13px;
       font-weight: 800;
       letter-spacing: 0.05em;
       text-transform: uppercase;
-      color: var(--muted);
-    }
-    .stat-tile.primary-stat .stat-label {
       color: var(--primary-dark);
     }
-    .stat-value {
-      font-size: 38px;
-      line-height: 1.05;
-      font-weight: 800;
-      color: var(--text);
-      letter-spacing: -0.03em;
-    }
-    .stat-tile.primary-stat .stat-value {
-      color: var(--primary);
-    }
-    .stat-sub {
+    .totals-month {
       font-size: 12.5px;
       font-weight: 700;
+      color: var(--muted);
+      background: #f1f5f9;
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+    .totals-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+    }
+    .total-box-home {
+      background: #ffffff;
+      border: 1.5px solid #dbeafe;
+      border-radius: 18px;
+      padding: 14px 8px;
+      text-align: center;
+      display: grid;
+      gap: 4px;
+    }
+    .total-box-home.highlight {
+      background: var(--primary-soft);
+      border-color: #60a5fa;
+    }
+    .total-num {
+      font-size: 46px;
+      line-height: 1;
+      font-weight: 900;
+      letter-spacing: -0.04em;
+      color: var(--text);
+    }
+    .total-box-home.highlight .total-num {
+      color: var(--primary);
+    }
+    .total-lbl {
+      font-size: 12px;
+      font-weight: 800;
       color: var(--primary-dark);
+    }
+    .total-sub {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--muted);
     }
 
     .next-btn {
@@ -163,7 +186,7 @@
       color: #fff;
       border: none;
       border-radius: 16px;
-      padding: 15px 18px;
+      padding: 16px 18px;
       font-size: 16px;
       font-weight: 700;
       cursor: pointer;
@@ -392,6 +415,15 @@
 
     [hidden] { display: none !important; }
 
+    @media (max-width: 380px) {
+      .totals-grid {
+        grid-template-columns: 1fr;
+      }
+      .total-num {
+        font-size: 40px;
+      }
+    }
+
     @media print {
       .home-screen, .top-bar, .bottom-dock, .export-menu, .add-form, .actions-group { display: none !important; }
       body { background: #fff; padding: 0; }
@@ -403,27 +435,39 @@
   <div class="wrap">
     <!-- Pagina introduttiva -->
     <section id="homeScreen" class="home-screen" aria-label="Pagina introduttiva">
-      <div class="hero-card">
-        <img src="./icon-192.png" alt="Logo Pionieri" class="hero-logo" />
-        <div class="hero-kicker">Registro Mensile</div>
-        <h1 class="hero-title">Pionieri Ausiliari PN Comina</h1>
-        <p class="hero-sub">Seleziona l'anno e il mese per gestire l'elenco e inviare il PDF.</p>
+      <div class="home-stack">
+        <div class="hero-card">
+          <img src="./icon-192.png" alt="Logo Pionieri" class="hero-logo" />
+          <div class="hero-kicker">Registro Mensile</div>
+          <h1 class="hero-title">Pionieri Ausiliari PN Comina</h1>
 
-        <div class="month-picker-box">
-          <label for="homeMonthInput">Anno e mese</label>
-          <input id="homeMonthInput" type="month" />
+          <div class="month-picker-box">
+            <label for="homeMonthInput">Anno e mese</label>
+            <input id="homeMonthInput" type="month" />
+          </div>
         </div>
 
-        <div class="home-stats" aria-label="Totali del mese">
-          <div class="stat-tile primary-stat">
-            <span class="stat-label">Pionieri</span>
-            <span id="homeApprovedCount" class="stat-value">0</span>
-            <span id="homeApprovedHours" class="stat-sub">0 ore</span>
+        <div class="totals-card" aria-label="Casella totali del mese">
+          <div class="totals-header">
+            <h2 class="totals-heading">Totali del mese</h2>
+            <span id="homeMonthCaption" class="totals-month">Dicembre 2026</span>
           </div>
-          <div class="stat-tile">
-            <span class="stat-label">Da approvare</span>
-            <span id="homePendingCount" class="stat-value">0</span>
-            <span id="homeMonthCaption" class="stat-sub">Mese</span>
+          <div class="totals-grid">
+            <div class="total-box-home highlight">
+              <span id="homeApprovedCount" class="total-num">0</span>
+              <span class="total-lbl">Pionieri</span>
+              <span class="total-sub">Approvati</span>
+            </div>
+            <div class="total-box-home">
+              <span id="homeApprovedHours" class="total-num">0</span>
+              <span class="total-lbl">Ore</span>
+              <span class="total-sub">Totali</span>
+            </div>
+            <div class="total-box-home">
+              <span id="homePendingCount" class="total-num">0</span>
+              <span class="total-lbl">In attesa</span>
+              <span class="total-sub">Da approvare</span>
+            </div>
           </div>
         </div>
       </div>
@@ -656,7 +700,7 @@
       totalBox.textContent = `Totale Pionieri: ${approvedCount} (${approvedHours} ore) · Da approvare: ${pendingCount}`;
 
       homeApprovedCount.textContent = String(approvedCount);
-      homeApprovedHours.textContent = `${approvedHours} ore`;
+      homeApprovedHours.textContent = String(approvedHours);
       homePendingCount.textContent = String(pendingCount);
       homeMonthCaption.textContent = label;
     }
