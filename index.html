@@ -21,7 +21,7 @@
       --gold: #b45309;
       --danger: #dc2626;
       --border: #e2e8f0;
-      --dock-bg: rgba(255, 255, 255, 0.9);
+      --dock-bg: rgba(255, 255, 255, 0.92);
     }
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
     html, body {
@@ -33,7 +33,7 @@
       font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, sans-serif;
       background: linear-gradient(180deg, #e8eef8 0%, var(--bg) 220px);
       color: var(--text);
-      padding: 12px 12px calc(94px + env(safe-area-inset-bottom, 0px));
+      padding: 12px 12px calc(96px + env(safe-area-inset-bottom, 0px));
       font-size: 14px;
       min-height: 100dvh;
     }
@@ -45,7 +45,12 @@
       overflow: hidden;
       touch-action: none;
       overscroll-behavior: none;
-      padding: calc(14px + env(safe-area-inset-top, 0px)) 14px calc(14px + env(safe-area-inset-bottom, 0px));
+      padding: calc(14px + env(safe-area-inset-top, 0px)) 14px calc(76px + env(safe-area-inset-bottom, 0px));
+    }
+    @media (display-mode: standalone) {
+      body.home-locked {
+        padding-bottom: calc(16px + env(safe-area-inset-bottom, 0px));
+      }
     }
     .wrap {
       max-width: 560px;
@@ -57,17 +62,17 @@
       height: 100%;
     }
 
-    /* Schermata introduttiva fissa senza logo */
+    /* Schermata introduttiva fissa senza logo e senza tasto Avanti */
     .home-screen {
       height: 100%;
       display: flex;
       flex-direction: column;
-      justify-content: space-between;
+      justify-content: center;
       gap: 14px;
     }
     .home-stack {
       display: grid;
-      gap: 12px;
+      gap: 14px;
     }
     .hero-card, .totals-card {
       background: var(--card);
@@ -115,7 +120,7 @@
       color: var(--primary-dark);
     }
 
-    /* Casella dedicata ai totali in Home */
+    /* Casella dedicata ai totali cliccabili */
     .totals-card {
       display: grid;
       gap: 12px;
@@ -147,23 +152,29 @@
     .totals-grid {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 10px;
+      gap: 12px;
     }
     .total-box-home {
+      appearance: none;
       background: #ffffff;
-      border: 1.5px solid #dbeafe;
-      border-radius: 18px;
-      padding: 16px 10px;
+      border: 2px solid #dbeafe;
+      border-radius: 20px;
+      padding: 18px 10px;
       text-align: center;
       display: grid;
-      gap: 5px;
+      gap: 6px;
+      cursor: pointer;
+      transition: transform 0.08s ease, border-color 0.15s ease, background 0.15s ease;
     }
     .total-box-home.highlight {
       background: var(--primary-soft);
-      border-color: #60a5fa;
+      border-color: var(--primary);
+    }
+    .total-box-home:active {
+      transform: scale(0.97);
     }
     .total-num {
-      font-size: 54px;
+      font-size: 56px;
       line-height: 1;
       font-weight: 900;
       letter-spacing: -0.04em;
@@ -173,9 +184,15 @@
       color: var(--primary);
     }
     .total-lbl {
-      font-size: 13px;
+      font-size: 13.5px;
       font-weight: 800;
       color: var(--primary-dark);
+    }
+    .tap-hint {
+      text-align: center;
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--muted);
     }
     .split-row {
       display: flex;
@@ -197,25 +214,6 @@
       font-size: 11px;
       font-weight: 600;
       color: var(--muted);
-    }
-
-    .next-btn {
-      width: 100%;
-      background: var(--primary);
-      color: #fff;
-      border: none;
-      border-radius: 16px;
-      padding: 16px 18px;
-      font-size: 16px;
-      font-weight: 700;
-      cursor: pointer;
-      flex-shrink: 0;
-      box-shadow: 0 8px 20px rgba(29, 78, 216, 0.28);
-      transition: transform 0.08s ease, background 0.15s ease;
-    }
-    .next-btn:active {
-      transform: scale(0.98);
-      background: var(--primary-dark);
     }
 
     /* Schermata elenco */
@@ -286,6 +284,27 @@
       font-weight: 700;
       text-align: center;
       margin-bottom: 10px;
+    }
+    .filter-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+      padding: 6px 10px;
+      background: #fef3c7;
+      border: 1px solid #fde68a;
+      border-radius: 10px;
+      color: #92400e;
+      font-size: 12px;
+      font-weight: 700;
+    }
+    .filter-bar button {
+      padding: 4px 8px;
+      font-size: 11.5px;
+      border-color: #f59e0b;
+      color: #92400e;
+      background: #fff;
     }
     .add-form {
       display: grid;
@@ -436,7 +455,7 @@
     [hidden] { display: none !important; }
 
     @media print {
-      .home-screen, .top-bar, .bottom-dock, .export-menu, .add-form, .actions-group { display: none !important; }
+      .home-screen, .top-bar, .bottom-dock, .export-menu, .filter-bar, .add-form, .actions-group { display: none !important; }
       body { background: #fff; padding: 0; position: static; height: auto; overflow: visible; }
       .card { border: none; box-shadow: none; }
     }
@@ -457,21 +476,22 @@
           </div>
         </div>
 
-        <div class="totals-card" aria-label="Casella totali del mese">
+        <div class="totals-card" aria-label="Totali del mese">
           <div class="totals-header">
             <h2 class="totals-heading">Totali del mese</h2>
             <span id="homeMonthCaption" class="totals-month">Dicembre 2026</span>
           </div>
           <div class="totals-grid">
-            <div class="total-box-home highlight">
+            <button id="openApprovedBtn" type="button" class="total-box-home highlight" aria-label="Apri elenco pionieri approvati">
               <span id="homeApprovedCount" class="total-num">0</span>
               <span class="total-lbl">Pionieri approvati</span>
-            </div>
-            <div class="total-box-home">
+            </button>
+            <button id="openPendingBtn" type="button" class="total-box-home" aria-label="Apri solo pionieri da approvare">
               <span id="homePendingCount" class="total-num">0</span>
               <span class="total-lbl">Da approvare</span>
-            </div>
+            </button>
           </div>
+          <div class="tap-hint">Tocca un riquadro per aprire l'elenco</div>
           <div class="split-row">
             <span id="home15Count" class="split-pill">15 ore: 0</span>
             <span id="home30Count" class="split-pill">30 ore: 0</span>
@@ -479,8 +499,6 @@
           <div id="homeHoursNote" class="hours-note">Totale ore approvate: 0</div>
         </div>
       </div>
-
-      <button id="goListBtn" type="button" class="next-btn">Avanti →</button>
     </section>
 
     <!-- Schermata elenco -->
@@ -495,6 +513,11 @@
         <h1 id="pageTitle">Pionieri Ausiliari PN Comina</h1>
         <div id="totalBox" class="total-box">Totale Pionieri: 0 (15h: 0 · 30h: 0) · Da approvare: 0</div>
 
+        <div id="filterBar" class="filter-bar" hidden>
+          <span>Filtro attivo: solo Da approvare</span>
+          <button id="showAllSectionsBtn" type="button">Mostra tutti</button>
+        </div>
+
         <form id="addForm" class="add-form">
           <input id="nameInput" type="text" placeholder="Nome e cognome" autocomplete="off" />
           <select id="sectionSelect" aria-label="Sezione">
@@ -504,11 +527,15 @@
           <button type="submit" class="primary">Aggiungi</button>
         </form>
 
-        <div class="section-title">Pionieri</div>
-        <div id="approvedList"></div>
+        <div id="approvedSection">
+          <div class="section-title">Pionieri</div>
+          <div id="approvedList"></div>
+        </div>
 
-        <div class="section-title">Da approvare</div>
-        <div id="pendingList"></div>
+        <div id="pendingSection">
+          <div class="section-title">Da approvare</div>
+          <div id="pendingList"></div>
+        </div>
       </main>
     </div>
   </div>
@@ -569,6 +596,10 @@
     const exportMenu = document.getElementById("exportMenu");
     const homeMonthInput = document.getElementById("homeMonthInput");
     const monthInput = document.getElementById("monthInput");
+    const sectionSelect = document.getElementById("sectionSelect");
+    const filterBar = document.getElementById("filterBar");
+    const approvedSection = document.getElementById("approvedSection");
+    const pendingSection = document.getElementById("pendingSection");
     const homeApprovedCount = document.getElementById("homeApprovedCount");
     const homePendingCount = document.getElementById("homePendingCount");
     const home15Count = document.getElementById("home15Count");
@@ -581,6 +612,7 @@
     const pendingList = document.getElementById("pendingList");
 
     let state = { approved: [], pending: [] };
+    let viewFilter = "all"; // "all" | "pending"
 
     function initMonth() {
       const now = new Date();
@@ -632,6 +664,14 @@
         name: String(p?.name || p?.nome || "").trim(),
         hours
       };
+    }
+
+    function applyFilterUI() {
+      const onlyPending = viewFilter === "pending";
+      approvedSection.hidden = onlyPending;
+      pendingSection.hidden = false;
+      filterBar.hidden = !onlyPending;
+      sectionSelect.value = onlyPending ? "pending" : "approved";
     }
 
     function renderSection(container, list, sectionKey) {
@@ -703,6 +743,7 @@
       pageTitle.textContent = `Pionieri Ausiliari PN Comina — ${label}`;
       renderSection(approvedList, state.approved, "approved");
       renderSection(pendingList, state.pending, "pending");
+      applyFilterUI();
 
       const approvedCount = state.approved.length;
       const pendingCount = state.pending.length;
@@ -732,12 +773,14 @@
       exportMenuBtn.setAttribute("aria-expanded", String(willOpen));
     }
 
-    function showScreen(screen) {
+    function showScreen(screen, filter = "all") {
       const isList = screen === "list";
+      viewFilter = isList ? filter : "all";
       homeScreen.hidden = isList;
       listScreen.hidden = !isList;
       bottomDock.hidden = !isList;
       document.body.classList.toggle("home-locked", !isList);
+      applyFilterUI();
       closeExportMenu();
       window.scrollTo({ top: 0, behavior: "instant" });
     }
@@ -814,10 +857,12 @@
       doc.text(`Totale Pionieri: ${state.approved.length} (15h: ${count15} · 30h: ${count30}) · Da approvare: ${state.pending.length}`, 40, 66);
 
       let y = 96;
-      const sections = [
-        { title: "Pionieri", items: state.approved },
-        { title: "Da approvare", items: state.pending }
-      ];
+      const sections = viewFilter === "pending"
+        ? [{ title: "Da approvare", items: state.pending }]
+        : [
+            { title: "Pionieri", items: state.approved },
+            { title: "Da approvare", items: state.pending }
+          ];
 
       sections.forEach((sec) => {
         if (y > 740) { doc.addPage(); y = 50; }
@@ -865,11 +910,22 @@
       }
     }
 
-    document.getElementById("goListBtn").addEventListener("click", () => showScreen("list"));
+    document.getElementById("openApprovedBtn").addEventListener("click", () => showScreen("list", "all"));
+    document.getElementById("openPendingBtn").addEventListener("click", () => showScreen("list", "pending"));
+    document.getElementById("showAllSectionsBtn").addEventListener("click", () => {
+      viewFilter = "all";
+      applyFilterUI();
+    });
     document.getElementById("backHomeBtn").addEventListener("click", () => showScreen("home"));
     exportMenuBtn.addEventListener("click", toggleExportMenu);
     homeMonthInput.addEventListener("change", (e) => syncMonth(e.target.value));
     monthInput.addEventListener("change", (e) => syncMonth(e.target.value));
+
+    document.addEventListener("touchmove", (e) => {
+      if (document.body.classList.contains("home-locked")) {
+        e.preventDefault();
+      }
+    }, { passive: false });
 
     document.addEventListener("click", (e) => {
       if (!exportMenu.hidden && !exportMenu.contains(e.target) && e.target !== exportMenuBtn) {
@@ -885,7 +941,7 @@
       const nameInput = document.getElementById("nameInput");
       const name = nameInput.value.trim();
       if (!name) return;
-      const target = document.getElementById("sectionSelect").value === "pending" ? "pending" : "approved";
+      const target = sectionSelect.value === "pending" ? "pending" : "approved";
       state[target].push(normalizePerson({ name, hours: 15 }));
       nameInput.value = "";
       saveState();
