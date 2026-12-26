@@ -6,7 +6,7 @@
   <meta name="theme-color" content="#1d4ed8" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
-  <title>Pionieri Ausiliari</title>
+  <title>Pionieri Ausiliari PN Comina</title>
   <link rel="manifest" href="./manifest.webmanifest" />
   <link rel="apple-touch-icon" sizes="180x180" href="./icon-192.png" />
   <style>
@@ -16,10 +16,12 @@
       --text: #0f172a;
       --muted: #64748b;
       --primary: #1d4ed8;
+      --primary-dark: #1e3a8a;
       --primary-soft: #eff6ff;
+      --gold: #b45309;
       --danger: #dc2626;
       --border: #e2e8f0;
-      --dock-bg: rgba(255, 255, 255, 0.86);
+      --dock-bg: rgba(255, 255, 255, 0.88);
     }
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
     html, body {
@@ -29,9 +31,9 @@
     body {
       margin: 0;
       font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, sans-serif;
-      background: linear-gradient(180deg, #e8eef8 0%, var(--bg) 180px);
+      background: linear-gradient(180deg, #e8eef8 0%, var(--bg) 220px);
       color: var(--text);
-      padding: 10px 10px calc(92px + env(safe-area-inset-bottom, 0px));
+      padding: 12px 12px calc(94px + env(safe-area-inset-bottom, 0px));
       font-size: 14px;
       min-height: 100dvh;
     }
@@ -41,6 +43,99 @@
       display: grid;
       gap: 10px;
     }
+
+    /* Schermata introduttiva */
+    .home-screen {
+      min-height: calc(100dvh - 48px);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 8px 0 6px;
+    }
+    .hero-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 26px 20px 22px;
+      text-align: center;
+      box-shadow: 0 10px 28px rgba(15, 23, 42, 0.06);
+      display: grid;
+      gap: 14px;
+      justify-items: center;
+    }
+    .hero-logo {
+      width: 112px;
+      height: 112px;
+      border-radius: 24px;
+      object-fit: cover;
+      border: 1px solid var(--border);
+      background: #fff;
+      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.08);
+    }
+    .hero-kicker {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--gold);
+      background: #fef3c7;
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+    .hero-title {
+      margin: 0;
+      font-size: 22px;
+      line-height: 1.2;
+      color: var(--primary-dark);
+      letter-spacing: -0.02em;
+    }
+    .hero-sub {
+      margin: 0;
+      font-size: 13px;
+      color: var(--muted);
+    }
+    .month-picker-box {
+      width: 100%;
+      background: var(--primary-soft);
+      border: 1px solid #bfdbfe;
+      border-radius: 16px;
+      padding: 14px;
+      display: grid;
+      gap: 8px;
+      text-align: left;
+    }
+    .month-picker-box label {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--primary-dark);
+    }
+    .home-summary {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--text);
+      text-align: center;
+      padding-top: 2px;
+    }
+    .next-btn {
+      width: 100%;
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      border-radius: 16px;
+      padding: 15px 18px;
+      font-size: 16px;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 8px 20px rgba(29, 78, 216, 0.28);
+      transition: transform 0.08s ease, background 0.15s ease;
+    }
+    .next-btn:active {
+      transform: scale(0.98);
+      background: var(--primary-dark);
+    }
+
+    /* Schermata elenco */
     .top-bar, .card {
       background: var(--card);
       border: 1px solid var(--border);
@@ -50,7 +145,7 @@
     }
     .top-bar {
       display: flex;
-      gap: 8px;
+      gap: 6px;
       align-items: center;
       justify-content: space-between;
     }
@@ -94,7 +189,7 @@
     .total-box {
       background: var(--primary-soft);
       border: 1px solid #bfdbfe;
-      color: #1e3a8a;
+      color: var(--primary-dark);
       border-radius: 10px;
       padding: 7px 10px;
       font-size: 12px;
@@ -195,19 +290,17 @@
       color: #fff;
       box-shadow: 0 4px 12px rgba(29, 78, 216, 0.28);
     }
-    .dock-btn.danger {
-      color: var(--danger);
-    }
+    .dock-btn.danger { color: var(--danger); }
     .dock-btn:active, .dock-label:active {
       transform: scale(0.95);
       background: rgba(15, 23, 42, 0.06);
     }
-    .dock-btn.primary:active {
-      background: #1e40af;
-    }
+    .dock-btn.primary:active { background: #1e40af; }
+
+    [hidden] { display: none !important; }
 
     @media print {
-      .top-bar, .bottom-dock, .add-form, .actions-group { display: none !important; }
+      .home-screen, .top-bar, .bottom-dock, .add-form, .actions-group { display: none !important; }
       body { background: #fff; padding: 0; }
       .card { border: none; box-shadow: none; }
     }
@@ -215,33 +308,55 @@
 </head>
 <body>
   <div class="wrap">
-    <div class="top-bar">
-      <input id="monthInput" type="month" aria-label="Mese e anno" />
-      <button id="copyPrevBtn" type="button">Copia prec.</button>
+    <!-- Pagina introduttiva -->
+    <section id="homeScreen" class="home-screen" aria-label="Pagina introduttiva">
+      <div class="hero-card">
+        <img src="./icon-192.png" alt="Logo Pionieri" class="hero-logo" />
+        <div class="hero-kicker">Registro Mensile</div>
+        <h1 class="hero-title">Pionieri Ausiliari PN Comina</h1>
+        <p class="hero-sub">Seleziona l'anno e il mese per gestire l'elenco e inviare il PDF.</p>
+
+        <div class="month-picker-box">
+          <label for="homeMonthInput">Anno e mese</label>
+          <input id="homeMonthInput" type="month" />
+          <div id="homeSummary" class="home-summary">0 pionieri · 0 da approvare</div>
+        </div>
+      </div>
+
+      <button id="goListBtn" type="button" class="next-btn">Avanti →</button>
+    </section>
+
+    <!-- Schermata elenco -->
+    <div id="listScreen" hidden>
+      <div class="top-bar">
+        <button id="backHomeBtn" type="button">← Home</button>
+        <input id="monthInput" type="month" aria-label="Mese e anno" />
+        <button id="copyPrevBtn" type="button">Copia prec.</button>
+      </div>
+
+      <main class="card" style="margin-top: 10px;">
+        <h1 id="pageTitle">Pionieri Ausiliari PN Comina</h1>
+        <div id="totalBox" class="total-box">Totale Pionieri: 0 (0 ore) · Da approvare: 0</div>
+
+        <form id="addForm" class="add-form">
+          <input id="nameInput" type="text" placeholder="Nome e cognome" autocomplete="off" />
+          <select id="sectionSelect" aria-label="Sezione">
+            <option value="approved">Pionieri</option>
+            <option value="pending">Da approvare</option>
+          </select>
+          <button type="submit" class="primary">Aggiungi</button>
+        </form>
+
+        <div class="section-title">Pionieri</div>
+        <div id="approvedList"></div>
+
+        <div class="section-title">Da approvare</div>
+        <div id="pendingList"></div>
+      </main>
     </div>
-
-    <main class="card">
-      <h1 id="pageTitle">Pionieri Ausiliari del mese di Gennaio 2027</h1>
-      <div id="totalBox" class="total-box">Totale Pionieri: 0 (0 ore) · Da approvare: 0</div>
-
-      <form id="addForm" class="add-form">
-        <input id="nameInput" type="text" placeholder="Nome e cognome" autocomplete="off" />
-        <select id="sectionSelect" aria-label="Sezione">
-          <option value="approved">Pionieri</option>
-          <option value="pending">Da approvare</option>
-        </select>
-        <button type="submit" class="primary">Aggiungi</button>
-      </form>
-
-      <div class="section-title">Pionieri</div>
-      <div id="approvedList"></div>
-
-      <div class="section-title">Da approvare</div>
-      <div id="pendingList"></div>
-    </main>
   </div>
 
-  <nav class="bottom-dock" aria-label="Azioni rapide">
+  <nav id="bottomDock" class="bottom-dock" aria-label="Azioni rapide" hidden>
     <div class="dock-inner">
       <button id="sharePdfBtn" type="button" class="dock-btn primary">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -284,7 +399,12 @@
   <script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js"></script>
   <script>
     const STORAGE_PREFIX = "pionieri_ausiliari_v1_";
+    const homeScreen = document.getElementById("homeScreen");
+    const listScreen = document.getElementById("listScreen");
+    const bottomDock = document.getElementById("bottomDock");
+    const homeMonthInput = document.getElementById("homeMonthInput");
     const monthInput = document.getElementById("monthInput");
+    const homeSummary = document.getElementById("homeSummary");
     const pageTitle = document.getElementById("pageTitle");
     const totalBox = document.getElementById("totalBox");
     const approvedList = document.getElementById("approvedList");
@@ -294,7 +414,9 @@
 
     function initMonth() {
       const now = new Date();
-      monthInput.value = `${now.getFullYear() + 1}-01`;
+      const ym = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, "0")}`;
+      homeMonthInput.value = ym;
+      monthInput.value = ym;
     }
 
     function storageKey(ym = monthInput.value) {
@@ -319,13 +441,16 @@
     }
 
     function formatMonthLabel(ym) {
-      const [y, m] = (ym || "2027-01").split("-").map(Number);
+      const [y, m] = (ym || "2026-12").split("-").map(Number);
       const d = new Date(y, (m || 1) - 1, 1);
       const full = d.toLocaleDateString("it-IT", { month: "long", year: "numeric" });
       return full.charAt(0).toUpperCase() + full.slice(1);
     }
 
-    function onMonthChange() {
+    function syncMonth(newYm) {
+      if (!newYm) return;
+      homeMonthInput.value = newYm;
+      monthInput.value = newYm;
       loadState();
       render();
     }
@@ -404,7 +529,8 @@
     }
 
     function render() {
-      pageTitle.textContent = `Pionieri Ausiliari del mese di ${formatMonthLabel(monthInput.value)}`;
+      const label = formatMonthLabel(monthInput.value);
+      pageTitle.textContent = `Pionieri Ausiliari PN Comina — ${label}`;
       renderSection(approvedList, state.approved, "approved");
       renderSection(pendingList, state.pending, "pending");
 
@@ -412,6 +538,15 @@
       const pendingCount = state.pending.length;
       const approvedHours = state.approved.reduce((sum, p) => sum + (Number(p.hours) || 0), 0);
       totalBox.textContent = `Totale Pionieri: ${approvedCount} (${approvedHours} ore) · Da approvare: ${pendingCount}`;
+      homeSummary.textContent = `${label}: ${approvedCount} pionieri · ${pendingCount} da approvare`;
+    }
+
+    function showScreen(screen) {
+      const isList = screen === "list";
+      homeScreen.hidden = isList;
+      listScreen.hidden = !isList;
+      bottomDock.hidden = !isList;
+      window.scrollTo({ top: 0, behavior: "instant" });
     }
 
     function download(content, filename, mime) {
@@ -433,16 +568,17 @@
       const csv = rows
         .map((r) => r.map((v) => `"${String(v).replace(/"/g, '""')}"`).join(";"))
         .join("\n");
-      download(csv, `pionieri-${monthInput.value}.csv`, "text/csv;charset=utf-8");
+      download(csv, `pionieri-pn-comina-${monthInput.value}.csv`, "text/csv;charset=utf-8");
     }
 
     function exportJson() {
       const payload = {
+        group: "Pionieri Ausiliari PN Comina",
         month: monthInput.value,
         approved: state.approved,
         pending: state.pending
       };
-      download(JSON.stringify(payload, null, 2), `pionieri-${monthInput.value}.json`, "application/json");
+      download(JSON.stringify(payload, null, 2), `pionieri-pn-comina-${monthInput.value}.json`, "application/json");
     }
 
     function importJson(ev) {
@@ -452,7 +588,10 @@
       r.onload = () => {
         try {
           const d = JSON.parse(r.result);
-          if (d.month) monthInput.value = d.month;
+          if (d.month) {
+            homeMonthInput.value = d.month;
+            monthInput.value = d.month;
+          }
           state = {
             approved: (d.approved || []).map(normalizePerson).filter((p) => p.name),
             pending: (d.pending || []).map(normalizePerson).filter((p) => p.name)
@@ -474,7 +613,7 @@
       const approvedHours = state.approved.reduce((sum, p) => sum + (Number(p.hours) || 0), 0);
 
       doc.setFontSize(15);
-      doc.text(`Pionieri Ausiliari — ${label}`, 40, 48);
+      doc.text(`Pionieri Ausiliari PN Comina — ${label}`, 40, 48);
       doc.setFontSize(11);
       doc.text(`Totale Pionieri: ${state.approved.length} (${approvedHours} ore) · Da approvare: ${state.pending.length}`, 40, 66);
 
@@ -515,7 +654,7 @@
           return;
         }
         const doc = buildPdfDoc();
-        const filename = `pionieri-${monthInput.value}.pdf`;
+        const filename = `pionieri-pn-comina-${monthInput.value}.pdf`;
         const blob = doc.output("blob");
         const file = new File([blob], filename, { type: "application/pdf" });
 
@@ -528,6 +667,11 @@
         if (err?.name !== "AbortError") window.print();
       }
     }
+
+    document.getElementById("goListBtn").addEventListener("click", () => showScreen("list"));
+    document.getElementById("backHomeBtn").addEventListener("click", () => showScreen("home"));
+    homeMonthInput.addEventListener("change", (e) => syncMonth(e.target.value));
+    monthInput.addEventListener("change", (e) => syncMonth(e.target.value));
 
     document.getElementById("addForm").addEventListener("submit", (e) => {
       e.preventDefault();
@@ -571,7 +715,6 @@
     document.getElementById("csvBtn").addEventListener("click", exportCsv);
     document.getElementById("jsonBtn").addEventListener("click", exportJson);
     document.getElementById("importInput").addEventListener("change", importJson);
-    monthInput.addEventListener("change", onMonthChange);
 
     if ("serviceWorker" in navigator) {
       window.addEventListener("load", () => navigator.serviceWorker.register("./sw.js"));
@@ -580,6 +723,7 @@
     initMonth();
     loadState();
     render();
+    showScreen("home");
   </script>
 </body>
 </html>
