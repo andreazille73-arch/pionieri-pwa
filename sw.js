@@ -33,7 +33,7 @@ self.addEventListener("fetch", (event) => {
   const request = event.request;
   const url = new URL(request.url);
 
-  // Gestiamo solo richieste dello stesso dominio (es. CDN jsPDF passa diretta)
+  // Lascia passare direttamente le richieste esterne (es. CDN jsPDF)
   if (url.origin !== self.location.origin) return;
 
   const isHtml =
