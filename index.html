@@ -38,9 +38,14 @@
       min-height: 100dvh;
     }
     body.home-locked {
+      position: fixed;
+      inset: 0;
+      width: 100%;
       height: 100dvh;
       overflow: hidden;
-      padding-bottom: calc(12px + env(safe-area-inset-bottom, 0px));
+      touch-action: none;
+      overscroll-behavior: none;
+      padding: calc(14px + env(safe-area-inset-top, 0px)) 14px calc(14px + env(safe-area-inset-bottom, 0px));
     }
     .wrap {
       max-width: 560px;
@@ -52,55 +57,45 @@
       height: 100%;
     }
 
-    /* Schermata introduttiva bloccata */
+    /* Schermata introduttiva fissa senza logo */
     .home-screen {
       height: 100%;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      gap: 10px;
-      padding: 2px 0;
+      gap: 14px;
     }
     .home-stack {
       display: grid;
-      gap: 10px;
+      gap: 12px;
     }
     .hero-card, .totals-card {
       background: var(--card);
       border: 1px solid var(--border);
-      border-radius: 22px;
-      padding: 14px 16px;
+      border-radius: 24px;
+      padding: 20px 18px;
       box-shadow: 0 10px 28px rgba(15, 23, 42, 0.06);
     }
     .hero-card {
       text-align: center;
       display: grid;
-      gap: 8px;
+      gap: 12px;
       justify-items: center;
     }
-    .hero-logo {
-      width: 72px;
-      height: 72px;
-      border-radius: 18px;
-      object-fit: cover;
-      border: 1px solid var(--border);
-      background: #fff;
-      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.08);
-    }
     .hero-kicker {
-      font-size: 10.5px;
+      font-size: 11px;
       font-weight: 700;
       letter-spacing: 0.08em;
       text-transform: uppercase;
       color: var(--gold);
       background: #fef3c7;
-      padding: 3px 10px;
+      padding: 4px 12px;
       border-radius: 999px;
     }
     .hero-title {
       margin: 0;
-      font-size: 19px;
-      line-height: 1.15;
+      font-size: 23px;
+      line-height: 1.18;
       color: var(--primary-dark);
       letter-spacing: -0.02em;
     }
@@ -108,14 +103,14 @@
       width: 100%;
       background: var(--primary-soft);
       border: 1px solid #bfdbfe;
-      border-radius: 14px;
-      padding: 9px 12px;
+      border-radius: 16px;
+      padding: 12px 14px;
       display: grid;
-      gap: 4px;
+      gap: 6px;
       text-align: left;
     }
     .month-picker-box label {
-      font-size: 11.5px;
+      font-size: 12px;
       font-weight: 700;
       color: var(--primary-dark);
     }
@@ -123,7 +118,7 @@
     /* Casella dedicata ai totali in Home */
     .totals-card {
       display: grid;
-      gap: 10px;
+      gap: 12px;
       background: linear-gradient(180deg, #ffffff 0%, #f8fbff 100%);
       border-color: #cbd5e1;
     }
@@ -146,7 +141,7 @@
       font-weight: 700;
       color: var(--muted);
       background: #f1f5f9;
-      padding: 3px 9px;
+      padding: 4px 10px;
       border-radius: 999px;
     }
     .totals-grid {
@@ -158,17 +153,17 @@
       background: #ffffff;
       border: 1.5px solid #dbeafe;
       border-radius: 18px;
-      padding: 14px 10px;
+      padding: 16px 10px;
       text-align: center;
       display: grid;
-      gap: 4px;
+      gap: 5px;
     }
     .total-box-home.highlight {
       background: var(--primary-soft);
       border-color: #60a5fa;
     }
     .total-num {
-      font-size: 52px;
+      font-size: 54px;
       line-height: 1;
       font-weight: 900;
       letter-spacing: -0.04em;
@@ -186,17 +181,16 @@
       display: flex;
       justify-content: center;
       flex-wrap: wrap;
-      gap: 6px;
-      padding-top: 2px;
+      gap: 8px;
     }
     .split-pill {
-      font-size: 12px;
+      font-size: 12.5px;
       font-weight: 700;
       color: var(--primary-dark);
       background: #eff6ff;
       border: 1px solid #bfdbfe;
       border-radius: 999px;
-      padding: 4px 10px;
+      padding: 5px 12px;
     }
     .hours-note {
       text-align: center;
@@ -211,7 +205,7 @@
       color: #fff;
       border: none;
       border-radius: 16px;
-      padding: 15px 18px;
+      padding: 16px 18px;
       font-size: 16px;
       font-weight: 700;
       cursor: pointer;
@@ -443,7 +437,7 @@
 
     @media print {
       .home-screen, .top-bar, .bottom-dock, .export-menu, .add-form, .actions-group { display: none !important; }
-      body { background: #fff; padding: 0; height: auto; overflow: visible; }
+      body { background: #fff; padding: 0; position: static; height: auto; overflow: visible; }
       .card { border: none; box-shadow: none; }
     }
   </style>
@@ -454,7 +448,6 @@
     <section id="homeScreen" class="home-screen" aria-label="Pagina introduttiva">
       <div class="home-stack">
         <div class="hero-card">
-          <img src="./icon-192.png" alt="Logo Pionieri" class="hero-logo" />
           <div class="hero-kicker">Registro Mensile</div>
           <h1 class="hero-title">Pionieri Ausiliari PN Comina</h1>
 
@@ -500,7 +493,7 @@
 
       <main class="card" style="margin-top: 10px;">
         <h1 id="pageTitle">Pionieri Ausiliari PN Comina</h1>
-        <div id="totalBox" class="total-box">Totale Pionieri: 0 (0 ore) · Da approvare: 0</div>
+        <div id="totalBox" class="total-box">Totale Pionieri: 0 (15h: 0 · 30h: 0) · Da approvare: 0</div>
 
         <form id="addForm" class="add-form">
           <input id="nameInput" type="text" placeholder="Nome e cognome" autocomplete="off" />
@@ -729,4 +722,216 @@
 
     function closeExportMenu() {
       exportMenu.hidden = true;
-      exportMenuBtn.setAttribute("aria-expanded",
+      exportMenuBtn.setAttribute("aria-expanded", "false");
+    }
+
+    function toggleExportMenu(e) {
+      e.stopPropagation();
+      const willOpen = exportMenu.hidden;
+      exportMenu.hidden = !willOpen;
+      exportMenuBtn.setAttribute("aria-expanded", String(willOpen));
+    }
+
+    function showScreen(screen) {
+      const isList = screen === "list";
+      homeScreen.hidden = isList;
+      listScreen.hidden = !isList;
+      bottomDock.hidden = !isList;
+      document.body.classList.toggle("home-locked", !isList);
+      closeExportMenu();
+      window.scrollTo({ top: 0, behavior: "instant" });
+    }
+
+    function download(content, filename, mime) {
+      const blob = content instanceof Blob ? content : new Blob([content], { type: mime });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 3000);
+    }
+
+    function exportCsv() {
+      const rows = [["Mese", "Sezione", "Nome", "Ore"]];
+      state.approved.forEach((p) => rows.push([monthInput.value, "Pionieri", p.name, p.hours]));
+      state.pending.forEach((p) => rows.push([monthInput.value, "Da approvare", p.name, p.hours]));
+      const csv = rows
+        .map((r) => r.map((v) => `"${String(v).replace(/"/g, '""')}"`).join(";"))
+        .join("\n");
+      download(csv, `pionieri-pn-comina-${monthInput.value}.csv`, "text/csv;charset=utf-8");
+      closeExportMenu();
+    }
+
+    function exportJson() {
+      const payload = {
+        group: "Pionieri Ausiliari PN Comina",
+        month: monthInput.value,
+        approved: state.approved,
+        pending: state.pending
+      };
+      download(JSON.stringify(payload, null, 2), `pionieri-pn-comina-${monthInput.value}.json`, "application/json");
+      closeExportMenu();
+    }
+
+    function importJson(ev) {
+      const f = ev.target.files?.[0];
+      if (!f) return;
+      const r = new FileReader();
+      r.onload = () => {
+        try {
+          const d = JSON.parse(r.result);
+          if (d.month) {
+            homeMonthInput.value = d.month;
+            monthInput.value = d.month;
+          }
+          state = {
+            approved: (d.approved || []).map(normalizePerson).filter((p) => p.name),
+            pending: (d.pending || []).map(normalizePerson).filter((p) => p.name)
+          };
+          saveState();
+          render();
+        } catch (_) {
+          alert("JSON non valido.");
+        }
+      };
+      r.readAsText(f);
+      ev.target.value = "";
+    }
+
+    function buildPdfDoc() {
+      const { jsPDF } = window.jspdf;
+      const doc = new jsPDF({ unit: "pt", format: "a4" });
+      const label = formatMonthLabel(monthInput.value);
+      const count15 = state.approved.filter((p) => Number(p.hours) === 15).length;
+      const count30 = state.approved.filter((p) => Number(p.hours) === 30).length;
+
+      doc.setFontSize(15);
+      doc.text(`Pionieri Ausiliari PN Comina — ${label}`, 40, 48);
+      doc.setFontSize(11);
+      doc.text(`Totale Pionieri: ${state.approved.length} (15h: ${count15} · 30h: ${count30}) · Da approvare: ${state.pending.length}`, 40, 66);
+
+      let y = 96;
+      const sections = [
+        { title: "Pionieri", items: state.approved },
+        { title: "Da approvare", items: state.pending }
+      ];
+
+      sections.forEach((sec) => {
+        if (y > 740) { doc.addPage(); y = 50; }
+        doc.setFontSize(12);
+        doc.text(sec.title, 40, y);
+        y += 18;
+
+        doc.setFontSize(11);
+        if (!sec.items.length) {
+          doc.text("Nessun nominativo.", 52, y);
+          y += 24;
+          return;
+        }
+
+        sec.items.forEach((p, i) => {
+          if (y > 760) { doc.addPage(); y = 50; }
+          doc.text(`${i + 1}. ${p.name} — ${p.hours} ore`, 52, y);
+          y += 18;
+        });
+        y += 12;
+      });
+
+      return doc;
+    }
+
+    async function sharePdf() {
+      closeExportMenu();
+      try {
+        if (!window.jspdf?.jsPDF) {
+          window.print();
+          return;
+        }
+        const doc = buildPdfDoc();
+        const filename = `pionieri-pn-comina-${monthInput.value}.pdf`;
+        const blob = doc.output("blob");
+        const file = new File([blob], filename, { type: "application/pdf" });
+
+        if (navigator.canShare && navigator.canShare({ files: [file] })) {
+          await navigator.share({ title: pageTitle.textContent, files: [file] });
+        } else {
+          download(blob, filename, "application/pdf");
+        }
+      } catch (err) {
+        if (err?.name !== "AbortError") window.print();
+      }
+    }
+
+    document.getElementById("goListBtn").addEventListener("click", () => showScreen("list"));
+    document.getElementById("backHomeBtn").addEventListener("click", () => showScreen("home"));
+    exportMenuBtn.addEventListener("click", toggleExportMenu);
+    homeMonthInput.addEventListener("change", (e) => syncMonth(e.target.value));
+    monthInput.addEventListener("change", (e) => syncMonth(e.target.value));
+
+    document.addEventListener("click", (e) => {
+      if (!exportMenu.hidden && !exportMenu.contains(e.target) && e.target !== exportMenuBtn) {
+        closeExportMenu();
+      }
+    });
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") closeExportMenu();
+    });
+
+    document.getElementById("addForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const nameInput = document.getElementById("nameInput");
+      const name = nameInput.value.trim();
+      if (!name) return;
+      const target = document.getElementById("sectionSelect").value === "pending" ? "pending" : "approved";
+      state[target].push(normalizePerson({ name, hours: 15 }));
+      nameInput.value = "";
+      saveState();
+      render();
+    });
+
+    document.getElementById("copyPrevBtn").addEventListener("click", () => {
+      const [y, m] = monthInput.value.split("-").map(Number);
+      const prev = new Date(y, m - 2, 1);
+      const prevKey = `${STORAGE_PREFIX}${prev.getFullYear()}-${String(prev.getMonth() + 1).padStart(2, "0")}`;
+      try {
+        const raw = localStorage.getItem(prevKey);
+        if (!raw) { alert("Nessun dato nel mese precedente."); return; }
+        const parsed = JSON.parse(raw);
+        state = {
+          approved: (parsed.approved || []).map(normalizePerson),
+          pending: (parsed.pending || []).map(normalizePerson)
+        };
+        saveState();
+        render();
+      } catch (_) {
+        alert("Impossibile copiare il mese precedente.");
+      }
+    });
+
+    document.getElementById("clearBtn").addEventListener("click", () => {
+      closeExportMenu();
+      if (!confirm("Svuotare i dati del mese corrente?")) return;
+      state = { approved: [], pending: [] };
+      saveState();
+      render();
+    });
+
+    document.getElementById("sharePdfBtn").addEventListener("click", sharePdf);
+    document.getElementById("csvBtn").addEventListener("click", exportCsv);
+    document.getElementById("jsonBtn").addEventListener("click", exportJson);
+    document.getElementById("importInput").addEventListener("change", importJson);
+
+    if ("serviceWorker" in navigator) {
+      window.addEventListener("load", () => navigator.serviceWorker.register("./sw.js"));
+    }
+
+    initMonth();
+    loadState();
+    render();
+    showScreen("home");
+  </script>
+</body>
+</html>
