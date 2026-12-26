@@ -700,6 +700,11 @@
   <script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js"></script>
   <script>
     const STORAGE_PREFIX = "pionieri_ausiliari_v1_";
+    // Inserisci qui un link breve già creato (es. reindirizzamento o shortener), oppure lascialo vuoto
+    const SHORT_APP_URL = "";
+    // Opzionale: endpoint JSON che accetta { url } e restituisce { shortUrl } (deve consentire CORS)
+    const SHORTENER_ENDPOINT = "";
+
     const homeScreen = document.getElementById("homeScreen");
     const listScreen = document.getElementById("listScreen");
     const bottomDock = document.getElementById("bottomDock");
@@ -730,7 +735,7 @@
     const pendingList = document.getElementById("pendingList");
 
     let state = { approved: [], pending: [] };
-    let viewFilter = "all"; // "all" | "approved" | "pending"
+    let viewFilter = "all";
 
     function initMonth() {
       const now = new Date();
@@ -912,6 +917,35 @@
       return url.toString();
     }
 
+    async function getShortOrShareUrl() {
+      const fallbackUrl = getShareUrl();
+      if (SHORT_APP_URL.trim()) {
+        return SHORT_APP_URL.trim();
+      }
+      if (!SHORTENER_ENDPOINT.trim()) {
+        return fallbackUrl;
+      }
+
+      const controller = new AbortController();
+      const timer = setTimeout(() => controller.abort(), 3500);
+      try {
+        const res = await fetch(SHORTENER_ENDPOINT.trim(), {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ url: fallbackUrl }),
+          signal: controller.signal
+        });
+        if (!res.ok) return fallbackUrl;
+        const data = await res.json();
+        const candidate = String(data?.shortUrl || data?.url || "").trim();
+        return candidate.startsWith("https://") ? candidate : fallbackUrl;
+      } catch (_) {
+        return fallbackUrl;
+      } finally {
+        clearTimeout(timer);
+      }
+    }
+
     function setShareFeedback(msg) {
       shareFeedback.textContent = msg;
       clearTimeout(setShareFeedback._timer);
@@ -938,7 +972,8 @@
     }
 
     async function shareOrCopyAppLink() {
-      const shareUrl = getShareUrl();
+      setShareFeedback("Preparazione link...");
+      const shareUrl = await getShortOrShareUrl();
       const shareData = {
         title: "Pionieri Ausiliari PN Comina",
         text: "Registro Mensile — Pionieri Ausiliari PN Comina",
@@ -951,7 +986,10 @@
           setShareFeedback("Link condiviso.");
           return;
         } catch (err) {
-          if (err?.name === "AbortError") return;
+          if (err?.name === "AbortError") {
+            setShareFeedback("");
+            return;
+          }
         }
       }
 
@@ -1051,7 +1089,6 @@
       const doc = new jsPDF({ unit: "pt", format: "a4" });
       const label = formatMonthLabel(monthInput.value);
 
-      // Sempre l'elenco completo del mese, ignorando qualsiasi filtro attivo sullo schermo
       const allApproved = Array.isArray(state?.approved) ? state.approved : [];
       const allPending = Array.isArray(state?.pending) ? state.pending : [];
 
