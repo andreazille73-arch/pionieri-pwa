@@ -111,13 +111,44 @@
       border-radius: 16px;
       padding: 12px 14px;
       display: grid;
-      gap: 6px;
+      gap: 8px;
       text-align: left;
     }
     .month-picker-box label {
       font-size: 12px;
       font-weight: 700;
       color: var(--primary-dark);
+    }
+    .month-picker-overlay .month-trigger {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: #ffffff;
+      border: 1px solid #bfdbfe;
+      border-radius: 12px;
+      padding: 11px 14px;
+    }
+    .month-picker-overlay input[type="month"] {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      opacity: 0;
+      cursor: pointer;
+    }
+    .month-display {
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--primary-dark);
+      line-height: 1.2;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    .month-chevron {
+      color: var(--primary);
+      font-size: 14px;
+      font-weight: 800;
     }
 
     /* Casella dedicata ai totali cliccabili */
@@ -142,17 +173,14 @@
       color: var(--primary-dark);
     }
     .totals-month {
-      font-size: 13px;
-      font-weight: 700;
-      color: var(--muted);
+      font-size: 12.5px;
+      font-weight: 800;
+      color: var(--primary-dark);
       background: #f1f5f9;
       padding: 4px 11px;
       border-radius: 999px;
-    }
-    .totals-month::first-letter {
-      font-size: 17px;
-      font-weight: 900;
-      color: var(--primary-dark);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
     }
     .totals-grid {
       display: grid;
@@ -513,16 +541,20 @@
           <div class="hero-kicker">Registro Mensile</div>
           <h1 class="hero-title">Pionieri Ausiliari PN Comina</h1>
 
-          <div class="month-picker-box">
+          <div class="month-picker-box month-picker-overlay">
             <label for="homeMonthInput">Anno e mese</label>
-            <input id="homeMonthInput" type="month" />
+            <div class="month-trigger">
+              <span id="homeMonthDisplay" class="month-display">GENNAIO 2027</span>
+              <span class="month-chevron">▾</span>
+              <input id="homeMonthInput" type="month" aria-label="Anno e mese" />
+            </div>
           </div>
         </div>
 
         <div class="totals-card" aria-label="Totali del mese">
           <div class="totals-header">
             <h2 class="totals-heading">Totali del mese</h2>
-            <span id="homeMonthCaption" class="totals-month">Gennaio 2027</span>
+            <span id="homeMonthCaption" class="totals-month">GENNAIO 2027</span>
           </div>
           <div class="totals-grid">
             <button id="openApprovedBtn" type="button" class="total-box-home highlight" aria-label="Apri solo pionieri approvati">
@@ -644,6 +676,7 @@
     const exportMenuBtn = document.getElementById("exportMenuBtn");
     const exportMenu = document.getElementById("exportMenu");
     const homeMonthInput = document.getElementById("homeMonthInput");
+    const homeMonthDisplay = document.getElementById("homeMonthDisplay");
     const monthInput = document.getElementById("monthInput");
     const sectionSelect = document.getElementById("sectionSelect");
     const filterAllBtn = document.getElementById("filterAllBtn");
@@ -699,10 +732,8 @@
     function formatMonthLabel(ym) {
       const [y, m] = (ym || "2027-01").split("-").map(Number);
       const d = new Date(y, (m || 1) - 1, 1);
-      const monthName = d.toLocaleDateString("it-IT", { month: "long" });
-      const year = d.getFullYear();
-      const capitalizedMonth = monthName.charAt(0).toUpperCase() + monthName.slice(1);
-      return `${capitalizedMonth} ${year}`;
+      const monthName = new Intl.DateTimeFormat("it-IT", { month: "long" }).format(d);
+      return `${monthName.toLocaleUpperCase("it-IT")} ${d.getFullYear()}`;
     }
 
     function syncMonth(newYm) {
@@ -839,6 +870,7 @@
       home30Count.textContent = `30 ore: ${count30}`;
       homeHoursNote.textContent = `Totale ore approvate: ${approvedHours}`;
       homeMonthCaption.textContent = label;
+      homeMonthDisplay.textContent = label;
     }
 
     function closeExportMenu() {
