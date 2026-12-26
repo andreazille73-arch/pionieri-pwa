@@ -292,19 +292,28 @@
       gap: 8px;
       margin-bottom: 10px;
       padding: 6px 10px;
-      background: #fef3c7;
-      border: 1px solid #fde68a;
+      background: #eff6ff;
+      border: 1px solid #bfdbfe;
       border-radius: 10px;
-      color: #92400e;
+      color: var(--primary-dark);
       font-size: 12px;
       font-weight: 700;
+    }
+    .filter-bar.pending-mode {
+      background: #fef3c7;
+      border-color: #fde68a;
+      color: #92400e;
     }
     .filter-bar button {
       padding: 4px 8px;
       font-size: 11.5px;
+      border-color: #93c5fd;
+      color: var(--primary-dark);
+      background: #fff;
+    }
+    .filter-bar.pending-mode button {
       border-color: #f59e0b;
       color: #92400e;
-      background: #fff;
     }
     .add-form {
       display: grid;
@@ -482,7 +491,7 @@
             <span id="homeMonthCaption" class="totals-month">Dicembre 2026</span>
           </div>
           <div class="totals-grid">
-            <button id="openApprovedBtn" type="button" class="total-box-home highlight" aria-label="Apri elenco pionieri approvati">
+            <button id="openApprovedBtn" type="button" class="total-box-home highlight" aria-label="Apri solo pionieri approvati">
               <span id="homeApprovedCount" class="total-num">0</span>
               <span class="total-lbl">Pionieri approvati</span>
             </button>
@@ -491,7 +500,7 @@
               <span class="total-lbl">Da approvare</span>
             </button>
           </div>
-          <div class="tap-hint">Tocca un riquadro per aprire l'elenco</div>
+          <div class="tap-hint">Tocca un riquadro per aprire l'elenco filtrato</div>
           <div class="split-row">
             <span id="home15Count" class="split-pill">15 ore: 0</span>
             <span id="home30Count" class="split-pill">30 ore: 0</span>
@@ -514,8 +523,8 @@
         <div id="totalBox" class="total-box">Totale Pionieri: 0 (15h: 0 · 30h: 0) · Da approvare: 0</div>
 
         <div id="filterBar" class="filter-bar" hidden>
-          <span>Filtro attivo: solo Da approvare</span>
-          <button id="showAllSectionsBtn" type="button">Mostra tutti</button>
+          <span id="filterLabel">Filtro attivo</span>
+          <button id="showAllSectionsBtn" type="button">Mostra tutto</button>
         </div>
 
         <form id="addForm" class="add-form">
@@ -598,6 +607,7 @@
     const monthInput = document.getElementById("monthInput");
     const sectionSelect = document.getElementById("sectionSelect");
     const filterBar = document.getElementById("filterBar");
+    const filterLabel = document.getElementById("filterLabel");
     const approvedSection = document.getElementById("approvedSection");
     const pendingSection = document.getElementById("pendingSection");
     const homeApprovedCount = document.getElementById("homeApprovedCount");
@@ -612,7 +622,7 @@
     const pendingList = document.getElementById("pendingList");
 
     let state = { approved: [], pending: [] };
-    let viewFilter = "all"; // "all" | "pending"
+    let viewFilter = "all"; // "all" | "approved" | "pending"
 
     function initMonth() {
       const now = new Date();
@@ -667,11 +677,22 @@
     }
 
     function applyFilterUI() {
+      const onlyApproved = viewFilter === "approved";
       const onlyPending = viewFilter === "pending";
+      const hasFilter = onlyApproved || onlyPending;
+
       approvedSection.hidden = onlyPending;
-      pendingSection.hidden = false;
-      filterBar.hidden = !onlyPending;
-      sectionSelect.value = onlyPending ? "pending" : "approved";
+      pendingSection.hidden = onlyApproved;
+      filterBar.hidden = !hasFilter;
+      filterBar.classList.toggle("pending-mode", onlyPending);
+
+      if (onlyApproved) {
+        filterLabel.textContent = "Filtro attivo: solo Pionieri approvati";
+        sectionSelect.value = "approved";
+      } else if (onlyPending) {
+        filterLabel.textContent = "Filtro attivo: solo Da approvare";
+        sectionSelect.value = "pending";
+      }
     }
 
     function renderSection(container, list, sectionKey) {
@@ -859,10 +880,12 @@
       let y = 96;
       const sections = viewFilter === "pending"
         ? [{ title: "Da approvare", items: state.pending }]
-        : [
-            { title: "Pionieri", items: state.approved },
-            { title: "Da approvare", items: state.pending }
-          ];
+        : viewFilter === "approved"
+          ? [{ title: "Pionieri", items: state.approved }]
+          : [
+              { title: "Pionieri", items: state.approved },
+              { title: "Da approvare", items: state.pending }
+            ];
 
       sections.forEach((sec) => {
         if (y > 740) { doc.addPage(); y = 50; }
@@ -910,7 +933,7 @@
       }
     }
 
-    document.getElementById("openApprovedBtn").addEventListener("click", () => showScreen("list", "all"));
+    document.getElementById("openApprovedBtn").addEventListener("click", () => showScreen("list", "approved"));
     document.getElementById("openPendingBtn").addEventListener("click", () => showScreen("list", "pending"));
     document.getElementById("showAllSectionsBtn").addEventListener("click", () => {
       viewFilter = "all";
