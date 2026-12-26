@@ -142,12 +142,17 @@
       color: var(--primary-dark);
     }
     .totals-month {
-      font-size: 12px;
+      font-size: 13px;
       font-weight: 700;
       color: var(--muted);
       background: #f1f5f9;
-      padding: 4px 10px;
+      padding: 4px 11px;
       border-radius: 999px;
+    }
+    .totals-month::first-letter {
+      font-size: 17px;
+      font-weight: 900;
+      color: var(--primary-dark);
     }
     .totals-grid {
       display: grid;
@@ -517,7 +522,7 @@
         <div class="totals-card" aria-label="Totali del mese">
           <div class="totals-header">
             <h2 class="totals-heading">Totali del mese</h2>
-            <span id="homeMonthCaption" class="totals-month">Dicembre 2026</span>
+            <span id="homeMonthCaption" class="totals-month">Gennaio 2027</span>
           </div>
           <div class="totals-grid">
             <button id="openApprovedBtn" type="button" class="total-box-home highlight" aria-label="Apri solo pionieri approvati">
@@ -664,7 +669,8 @@
 
     function initMonth() {
       const now = new Date();
-      const ym = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, "0")}`;
+      const nextMonth = new Date(now.getFullYear(), now.getMonth() + 1, 1);
+      const ym = `${nextMonth.getFullYear()}-${String(nextMonth.getMonth() + 1).padStart(2, "0")}`;
       homeMonthInput.value = ym;
       monthInput.value = ym;
     }
@@ -691,10 +697,12 @@
     }
 
     function formatMonthLabel(ym) {
-      const [y, m] = (ym || "2026-12").split("-").map(Number);
+      const [y, m] = (ym || "2027-01").split("-").map(Number);
       const d = new Date(y, (m || 1) - 1, 1);
-      const full = d.toLocaleDateString("it-IT", { month: "long", year: "numeric" });
-      return full.charAt(0).toUpperCase() + full.slice(1);
+      const monthName = d.toLocaleDateString("it-IT", { month: "long" });
+      const year = d.getFullYear();
+      const capitalizedMonth = monthName.charAt(0).toUpperCase() + monthName.slice(1);
+      return `${capitalizedMonth} ${year}`;
     }
 
     function syncMonth(newYm) {
