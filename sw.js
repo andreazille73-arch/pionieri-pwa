@@ -1,4 +1,4 @@
-const CACHE_NAME = "pionieri-pwa-v15";
+const CACHE_NAME = "pionieri-pwa-v16";
 const ASSETS = [
   "./",
   "./index.html",
