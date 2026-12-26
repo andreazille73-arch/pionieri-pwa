@@ -285,6 +285,35 @@
       text-align: center;
       margin-bottom: 10px;
     }
+
+    /* Selettore filtri attivabili/disattivabili */
+    .filter-pills {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 6px;
+      margin-bottom: 8px;
+    }
+    .filter-pill {
+      border: 1px solid var(--border);
+      background: #f8fafc;
+      color: var(--muted);
+      border-radius: 10px;
+      padding: 7px 6px;
+      font-size: 12px;
+      font-weight: 700;
+      text-align: center;
+    }
+    .filter-pill.is-active {
+      background: var(--primary-soft);
+      border-color: var(--primary);
+      color: var(--primary-dark);
+    }
+    .filter-pill.is-active.pending {
+      background: #fef3c7;
+      border-color: #f59e0b;
+      color: #92400e;
+    }
+
     .filter-bar {
       display: flex;
       align-items: center;
@@ -464,7 +493,7 @@
     [hidden] { display: none !important; }
 
     @media print {
-      .home-screen, .top-bar, .bottom-dock, .export-menu, .filter-bar, .add-form, .actions-group { display: none !important; }
+      .home-screen, .top-bar, .bottom-dock, .export-menu, .filter-pills, .filter-bar, .add-form, .actions-group { display: none !important; }
       body { background: #fff; padding: 0; position: static; height: auto; overflow: visible; }
       .card { border: none; box-shadow: none; }
     }
@@ -522,9 +551,15 @@
         <h1 id="pageTitle">Pionieri Ausiliari PN Comina</h1>
         <div id="totalBox" class="total-box">Totale Pionieri: 0 (15h: 0 · 30h: 0) · Da approvare: 0</div>
 
+        <div class="filter-pills" role="group" aria-label="Filtri sezione">
+          <button id="filterAllBtn" type="button" class="filter-pill is-active">Tutti</button>
+          <button id="filterApprovedBtn" type="button" class="filter-pill">Approvati</button>
+          <button id="filterPendingBtn" type="button" class="filter-pill pending">Da approvare</button>
+        </div>
+
         <div id="filterBar" class="filter-bar" hidden>
           <span id="filterLabel">Filtro attivo</span>
-          <button id="showAllSectionsBtn" type="button">Mostra tutto</button>
+          <button id="showAllSectionsBtn" type="button">Disattiva filtro</button>
         </div>
 
         <form id="addForm" class="add-form">
@@ -606,6 +641,9 @@
     const homeMonthInput = document.getElementById("homeMonthInput");
     const monthInput = document.getElementById("monthInput");
     const sectionSelect = document.getElementById("sectionSelect");
+    const filterAllBtn = document.getElementById("filterAllBtn");
+    const filterApprovedBtn = document.getElementById("filterApprovedBtn");
+    const filterPendingBtn = document.getElementById("filterPendingBtn");
     const filterBar = document.getElementById("filterBar");
     const filterLabel = document.getElementById("filterLabel");
     const approvedSection = document.getElementById("approvedSection");
@@ -676,6 +714,11 @@
       };
     }
 
+    function setFilter(nextFilter) {
+      viewFilter = nextFilter;
+      applyFilterUI();
+    }
+
     function applyFilterUI() {
       const onlyApproved = viewFilter === "approved";
       const onlyPending = viewFilter === "pending";
@@ -685,6 +728,14 @@
       pendingSection.hidden = onlyApproved;
       filterBar.hidden = !hasFilter;
       filterBar.classList.toggle("pending-mode", onlyPending);
+
+      filterAllBtn.classList.toggle("is-active", viewFilter === "all");
+      filterApprovedBtn.classList.toggle("is-active", onlyApproved);
+      filterPendingBtn.classList.toggle("is-active", onlyPending);
+
+      filterAllBtn.setAttribute("aria-pressed", String(viewFilter === "all"));
+      filterApprovedBtn.setAttribute("aria-pressed", String(onlyApproved));
+      filterPendingBtn.setAttribute("aria-pressed", String(onlyPending));
 
       if (onlyApproved) {
         filterLabel.textContent = "Filtro attivo: solo Pionieri approvati";
@@ -935,10 +986,10 @@
 
     document.getElementById("openApprovedBtn").addEventListener("click", () => showScreen("list", "approved"));
     document.getElementById("openPendingBtn").addEventListener("click", () => showScreen("list", "pending"));
-    document.getElementById("showAllSectionsBtn").addEventListener("click", () => {
-      viewFilter = "all";
-      applyFilterUI();
-    });
+    filterAllBtn.addEventListener("click", () => setFilter("all"));
+    filterApprovedBtn.addEventListener("click", () => setFilter(viewFilter === "approved" ? "all" : "approved"));
+    filterPendingBtn.addEventListener("click", () => setFilter(viewFilter === "pending" ? "all" : "pending"));
+    document.getElementById("showAllSectionsBtn").addEventListener("click", () => setFilter("all"));
     document.getElementById("backHomeBtn").addEventListener("click", () => showScreen("home"));
     exportMenuBtn.addEventListener("click", toggleExportMenu);
     homeMonthInput.addEventListener("change", (e) => syncMonth(e.target.value));
