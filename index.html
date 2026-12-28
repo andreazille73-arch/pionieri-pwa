@@ -368,4 +368,745 @@
       text-align: center;
     }
     .filter-pill.is-active {
-      background: var(--primary-
+      background: var(--primary-soft);
+      border-color: var(--primary);
+      color: var(--primary-dark);
+    }
+    .filter-pill.is-active.pending {
+      background: #fef3c7;
+      border-color: #f59e0b;
+      color: #92400e;
+    }
+
+    .filter-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+      padding: 6px 10px;
+      background: #eff6ff;
+      border: 1px solid #bfdbfe;
+      border-radius: 10px;
+      color: var(--primary-dark);
+      font-size: 12px;
+      font-weight: 700;
+    }
+    .filter-bar.pending-mode {
+      background: #fef3c7;
+      border-color: #fde68a;
+      color: #92400e;
+    }
+    .filter-bar button {
+      padding: 4px 8px;
+      font-size: 11.5px;
+      border-color: #93c5fd;
+      color: var(--primary-dark);
+      background: #fff;
+    }
+    .filter-bar.pending-mode button {
+      border-color: #f59e0b;
+      color: #92400e;
+    }
+    .add-form {
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) auto auto;
+      gap: 6px;
+      margin-bottom: 12px;
+    }
+    .add-form input, .add-form select { min-width: 0; }
+    .section-title {
+      font-size: 11px;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin: 12px 0 4px;
+      font-weight: 700;
+    }
+    .person {
+      display: grid;
+      grid-template-columns: 1fr auto auto;
+      gap: 6px;
+      align-items: center;
+      padding: 8px 2px;
+      border-bottom: 1px solid var(--border);
+    }
+    .person:last-child { border-bottom: none; }
+    .person-name {
+      font-size: 13.5px;
+      line-height: 1.25;
+      word-break: break-word;
+      font-weight: 500;
+    }
+    .hours-group, .actions-group {
+      display: flex;
+      gap: 4px;
+    }
+    .hours-group button, .actions-group button {
+      padding: 5px 8px;
+      font-size: 12px;
+      border-radius: 8px;
+    }
+    .empty {
+      color: var(--muted);
+      font-size: 12px;
+      padding: 8px 2px;
+    }
+
+    /* Barra fissa in basso stile iOS */
+    .bottom-dock {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 30;
+      padding: 8px 10px calc(8px + env(safe-area-inset-bottom, 0px));
+      background: var(--dock-bg);
+      backdrop-filter: blur(16px) saturate(180%);
+      -webkit-backdrop-filter: blur(16px) saturate(180%);
+      border-top: 1px solid rgba(148, 163, 184, 0.28);
+    }
+    .dock-inner {
+      max-width: 560px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 6px;
+      position: relative;
+    }
+    .dock-btn, .dock-label {
+      appearance: none;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--text);
+      border-radius: 12px;
+      padding: 6px 4px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      font-size: 11px;
+      font-weight: 700;
+      line-height: 1;
+      cursor: pointer;
+      min-width: 0;
+    }
+    .dock-btn svg, .dock-label svg {
+      width: 18px;
+      height: 18px;
+      flex-shrink: 0;
+    }
+    .dock-btn.primary {
+      background: var(--primary);
+      color: #fff;
+      box-shadow: 0 4px 12px rgba(29, 78, 216, 0.28);
+    }
+    .dock-btn.danger { color: var(--danger); }
+    .dock-btn:active, .dock-label:active {
+      transform: scale(0.95);
+      background: rgba(15, 23, 42, 0.06);
+    }
+    .dock-btn.primary:active { background: #1e40af; }
+
+    /* Menu a tendina Esporta (Tabella / Backup) */
+    .export-wrap {
+      position: relative;
+      min-width: 0;
+    }
+    .export-menu {
+      position: fixed;
+      left: 50%;
+      transform: translateX(-50%);
+      bottom: calc(74px + env(safe-area-inset-bottom, 0px));
+      width: min(320px, calc(100vw - 24px));
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 6px;
+      box-shadow: 0 14px 32px rgba(15, 23, 42, 0.18);
+      display: grid;
+      gap: 4px;
+      z-index: 40;
+    }
+    .export-item {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      text-align: left;
+      padding: 11px 12px;
+      border-radius: 12px;
+      border: none;
+      background: transparent;
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--text);
+    }
+    .export-item small {
+      color: var(--muted);
+      font-size: 11px;
+      font-weight: 600;
+    }
+    .export-item:active {
+      background: var(--primary-soft);
+      color: var(--primary-dark);
+    }
+
+    [hidden] { display: none !important; }
+
+    @media print {
+      .home-screen, .top-bar, .bottom-dock, .export-menu, .filter-pills, .filter-bar, .add-form, .actions-group { display: none !important; }
+      body { background: #fff; padding: 0; position: static; height: auto; overflow: visible; }
+      .card { border: none; box-shadow: none; }
+    }
+  </style>
+</head>
+<body class="home-locked">
+  <div class="wrap">
+    <!-- Pagina introduttiva -->
+    <section id="homeScreen" class="home-screen" aria-label="Pagina introduttiva">
+      <div class="home-stack">
+        <div class="hero-card">
+          <div class="hero-kicker">Registro Mensile</div>
+          <h1 class="hero-title">Pionieri Ausiliari PN Comina</h1>
+
+          <div class="month-picker-box month-picker-overlay">
+            <label for="homeMonthInput">Anno e mese</label>
+            <div class="month-trigger">
+              <span id="homeMonthDisplay" class="month-display">GENNAIO 2027</span>
+              <span class="month-chevron">▾</span>
+              <input id="homeMonthInput" type="month" aria-label="Anno e mese" />
+            </div>
+          </div>
+        </div>
+
+        <div class="totals-card" aria-label="Totali del mese">
+          <div class="totals-header">
+            <h2 class="totals-heading">Totali del mese</h2>
+            <span id="homeMonthCaption" class="totals-month">GENNAIO 2027</span>
+          </div>
+          <div class="totals-grid">
+            <button id="openApprovedBtn" type="button" class="total-box-home highlight" aria-label="Apri solo pionieri approvati">
+              <span id="homeApprovedCount" class="total-num">0</span>
+              <span class="total-lbl">Pionieri approvati</span>
+            </button>
+            <button id="openPendingBtn" type="button" class="total-box-home" aria-label="Apri solo pionieri da approvare">
+              <span id="homePendingCount" class="total-num">0</span>
+              <span class="total-lbl">Da approvare</span>
+            </button>
+          </div>
+          <div class="tap-hint">Tocca un riquadro per aprire l'elenco filtrato</div>
+          <div class="split-row">
+            <span id="home15Count" class="split-pill">15 ore: 0</span>
+            <span id="home30Count" class="split-pill">30 ore: 0</span>
+          </div>
+          <div id="homeHoursNote" class="hours-note">Totale ore approvate: 0</div>
+        </div>
+
+        <div class="home-actions">
+          <button id="shareAppBtn" type="button" class="share-app-btn">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/>
+              <line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/>
+            </svg>
+            <span>Condividi link</span>
+          </button>
+          <button id="homeImportBtn" type="button" class="home-import-btn">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 15V3"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/>
+            </svg>
+            <span>Importa backup</span>
+          </button>
+        </div>
+        <div id="shareFeedback" class="share-feedback" role="status" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <!-- Schermata elenco -->
+    <div id="listScreen" hidden>
+      <div class="top-bar">
+        <button id="backHomeBtn" type="button" class="home-btn">← Home</button>
+        <input id="monthInput" type="month" aria-label="Mese e anno" />
+        <button id="copyPrevBtn" type="button">Copia prec.</button>
+      </div>
+
+      <main class="card" style="margin-top: 10px;">
+        <h1 id="pageTitle">Pionieri Ausiliari PN Comina</h1>
+        <div id="totalBox" class="total-box">Totale Pionieri: 0 (15h: 0 · 30h: 0) · Da approvare: 0</div>
+
+        <div class="filter-pills" role="group" aria-label="Filtri sezione">
+          <button id="filterAllBtn" type="button" class="filter-pill is-active">Tutti</button>
+          <button id="filterApprovedBtn" type="button" class="filter-pill">Approvati</button>
+          <button id="filterPendingBtn" type="button" class="filter-pill pending">Da approvare</button>
+        </div>
+
+        <div id="filterBar" class="filter-bar" hidden>
+          <span id="filterLabel">Filtro attivo</span>
+          <button id="showAllSectionsBtn" type="button">Disattiva filtro</button>
+        </div>
+
+        <form id="addForm" class="add-form">
+          <input id="nameInput" type="text" placeholder="Nome e cognome" autocomplete="off" />
+          <select id="sectionSelect" aria-label="Sezione">
+            <option value="approved">Pionieri</option>
+            <option value="pending">Da approvare</option>
+          </select>
+          <button type="submit" class="primary">Aggiungi</button>
+        </form>
+
+        <div id="approvedSection">
+          <div class="section-title">Pionieri</div>
+          <div id="approvedList"></div>
+        </div>
+
+        <div id="pendingSection">
+          <div class="section-title">Da approvare</div>
+          <div id="pendingList"></div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <div id="exportMenu" class="export-menu" role="menu" aria-label="Opzioni di esportazione" hidden>
+    <button id="csvBtn" type="button" class="export-item" role="menuitem">
+      <span>Tabella</span>
+      <small>CSV</small>
+    </button>
+    <button id="jsonBtn" type="button" class="export-item" role="menuitem">
+      <span>Backup</span>
+      <small>JSON</small>
+    </button>
+  </div>
+
+  <nav id="bottomDock" class="bottom-dock" aria-label="Azioni rapide" hidden>
+    <div class="dock-inner">
+      <button id="sharePdfBtn" type="button" class="dock-btn primary">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 3v12"/><path d="m7 8 5-5 5 5"/><path d="M5 21h14"/>
+        </svg>
+        <span>Invia PDF</span>
+      </button>
+
+      <div class="export-wrap">
+        <button id="exportMenuBtn" type="button" class="dock-btn" aria-expanded="false" aria-controls="exportMenu">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18"/><path d="m16 16-4 4-4-4"/>
+          </svg>
+          <span>Esporta ▾</span>
+        </button>
+      </div>
+
+      <button id="importBtn" type="button" class="dock-label">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 15V3"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/>
+        </svg>
+        <span>Importa</span>
+      </button>
+      <input id="importInput" type="file" accept=".json,application/json,text/plain,*/*" style="position:fixed;left:-9999px;opacity:0;width:1px;height:1px;" />
+
+      <button id="clearBtn" type="button" class="dock-btn danger">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M3 6h18"/><path d="M8 6V4h8v2"/><path d="M19 6l-1 14H6L5 6"/>
+        </svg>
+        <span>Svuota</span>
+      </button>
+    </div>
+  </nav>
+
+  <script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js"></script>
+  <script>
+    const STORAGE_PREFIX = "pionieri_ausiliari_v1_";
+    // Inserisci qui un link breve già creato (es. reindirizzamento o shortener), oppure lascialo vuoto
+    const SHORT_APP_URL = "";
+    // Opzionale: endpoint JSON che accetta { url } e restituisce { shortUrl } (deve consentire CORS)
+    const SHORTENER_ENDPOINT = "";
+
+    const homeScreen = document.getElementById("homeScreen");
+    const listScreen = document.getElementById("listScreen");
+    const bottomDock = document.getElementById("bottomDock");
+    const exportMenuBtn = document.getElementById("exportMenuBtn");
+    const exportMenu = document.getElementById("exportMenu");
+    const homeMonthInput = document.getElementById("homeMonthInput");
+    const homeMonthDisplay = document.getElementById("homeMonthDisplay");
+    const monthInput = document.getElementById("monthInput");
+    const sectionSelect = document.getElementById("sectionSelect");
+    const filterAllBtn = document.getElementById("filterAllBtn");
+    const filterApprovedBtn = document.getElementById("filterApprovedBtn");
+    const filterPendingBtn = document.getElementById("filterPendingBtn");
+    const filterBar = document.getElementById("filterBar");
+    const filterLabel = document.getElementById("filterLabel");
+    const approvedSection = document.getElementById("approvedSection");
+    const pendingSection = document.getElementById("pendingSection");
+    const homeApprovedCount = document.getElementById("homeApprovedCount");
+    const homePendingCount = document.getElementById("homePendingCount");
+    const home15Count = document.getElementById("home15Count");
+    const home30Count = document.getElementById("home30Count");
+    const homeHoursNote = document.getElementById("homeHoursNote");
+    const homeMonthCaption = document.getElementById("homeMonthCaption");
+    const shareAppBtn = document.getElementById("shareAppBtn");
+    const homeImportBtn = document.getElementById("homeImportBtn");
+    const shareFeedback = document.getElementById("shareFeedback");
+    const importBtn = document.getElementById("importBtn");
+    const importInput = document.getElementById("importInput");
+    const pageTitle = document.getElementById("pageTitle");
+    const totalBox = document.getElementById("totalBox");
+    const approvedList = document.getElementById("approvedList");
+    const pendingList = document.getElementById("pendingList");
+
+    let state = { approved: [], pending: [] };
+    let viewFilter = "all";
+
+    function initMonth() {
+      const now = new Date();
+      const nextMonth = new Date(now.getFullYear(), now.getMonth() + 1, 1);
+      const ym = `${nextMonth.getFullYear()}-${String(nextMonth.getMonth() + 1).padStart(2, "0")}`;
+      homeMonthInput.value = ym;
+      monthInput.value = ym;
+    }
+
+    function storageKey(ym = monthInput.value) {
+      return `${STORAGE_PREFIX}${ym}`;
+    }
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(storageKey());
+        const parsed = raw ? JSON.parse(raw) : null;
+        state = {
+          approved: Array.isArray(parsed?.approved) ? parsed.approved.map(normalizePerson) : [],
+          pending: Array.isArray(parsed?.pending) ? parsed.pending.map(normalizePerson) : []
+        };
+      } catch (_) {
+        state = { approved: [], pending: [] };
+      }
+    }
+
+    function saveState() {
+      localStorage.setItem(storageKey(), JSON.stringify(state));
+    }
+
+    function formatMonthLabel(ym) {
+      const [y, m] = (ym || "2027-01").split("-").map(Number);
+      const d = new Date(y, (m || 1) - 1, 1);
+      const monthName = new Intl.DateTimeFormat("it-IT", { month: "long" }).format(d);
+      return `${monthName.toLocaleUpperCase("it-IT")} ${d.getFullYear()}`;
+    }
+
+    function syncMonth(newYm) {
+      if (!newYm) return;
+      homeMonthInput.value = newYm;
+      monthInput.value = newYm;
+      loadState();
+      render();
+    }
+
+    function normalizePerson(p) {
+      const hours = Number(p?.hours ?? p?.ore) === 30 ? 30 : 15;
+      return {
+        id: p?.id || `${Date.now()}_${Math.random().toString(36).slice(2, 7)}`,
+        name: String(p?.name || p?.nome || "").trim(),
+        hours
+      };
+    }
+
+    function setFilter(nextFilter) {
+      viewFilter = nextFilter;
+      applyFilterUI();
+    }
+
+    function applyFilterUI() {
+      const onlyApproved = viewFilter === "approved";
+      const onlyPending = viewFilter === "pending";
+      const hasFilter = onlyApproved || onlyPending;
+
+      approvedSection.hidden = onlyPending;
+      pendingSection.hidden = onlyApproved;
+      filterBar.hidden = !hasFilter;
+      filterBar.classList.toggle("pending-mode", onlyPending);
+
+      filterAllBtn.classList.toggle("is-active", viewFilter === "all");
+      filterApprovedBtn.classList.toggle("is-active", onlyApproved);
+      filterPendingBtn.classList.toggle("is-active", onlyPending);
+
+      filterAllBtn.setAttribute("aria-pressed", String(viewFilter === "all"));
+      filterApprovedBtn.setAttribute("aria-pressed", String(onlyApproved));
+      filterPendingBtn.setAttribute("aria-pressed", String(onlyPending));
+
+      if (onlyApproved) {
+        filterLabel.textContent = "Filtro attivo: solo Pionieri approvati";
+        sectionSelect.value = "approved";
+      } else if (onlyPending) {
+        filterLabel.textContent = "Filtro attivo: solo Da approvare";
+        sectionSelect.value = "pending";
+      }
+    }
+
+    function renderSection(container, list, sectionKey) {
+      container.innerHTML = "";
+      if (!list.length) {
+        const div = document.createElement("div");
+        div.className = "empty";
+        div.textContent = "Nessun nominativo.";
+        container.appendChild(div);
+        return;
+      }
+
+      list.forEach((person, idx) => {
+        const row = document.createElement("div");
+        row.className = "person";
+
+        const nameEl = document.createElement("div");
+        nameEl.className = "person-name";
+        nameEl.textContent = person.name;
+
+        const hoursGroup = document.createElement("div");
+        hoursGroup.className = "hours-group";
+        [15, 30].forEach((h) => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.textContent = String(h);
+          btn.className = person.hours === h ? "active" : "";
+          btn.addEventListener("click", () => {
+            person.hours = h;
+            saveState();
+            render();
+          });
+          hoursGroup.appendChild(btn);
+        });
+
+        const actions = document.createElement("div");
+        actions.className = "actions-group";
+
+        const moveBtn = document.createElement("button");
+        moveBtn.type = "button";
+        moveBtn.textContent = "⇄";
+        moveBtn.title = "Sposta sezione";
+        moveBtn.addEventListener("click", () => {
+          const [moved] = state[sectionKey].splice(idx, 1);
+          const target = sectionKey === "approved" ? "pending" : "approved";
+          state[target].push(moved);
+          saveState();
+          render();
+        });
+
+        const delBtn = document.createElement("button");
+        delBtn.type = "button";
+        delBtn.textContent = "×";
+        delBtn.title = "Rimuovi";
+        delBtn.addEventListener("click", () => {
+          state[sectionKey].splice(idx, 1);
+          saveState();
+          render();
+        });
+
+        actions.append(moveBtn, delBtn);
+        row.append(nameEl, hoursGroup, actions);
+        container.appendChild(row);
+      });
+    }
+
+    function render() {
+      const label = formatMonthLabel(monthInput.value);
+      pageTitle.textContent = `Pionieri Ausiliari PN Comina — ${label}`;
+      renderSection(approvedList, state.approved, "approved");
+      renderSection(pendingList, state.pending, "pending");
+      applyFilterUI();
+
+      const approvedCount = state.approved.length;
+      const pendingCount = state.pending.length;
+      const count15 = state.approved.filter((p) => Number(p.hours) === 15).length;
+      const count30 = state.approved.filter((p) => Number(p.hours) === 30).length;
+      const approvedHours = state.approved.reduce((sum, p) => sum + (Number(p.hours) || 0), 0);
+
+      totalBox.textContent = `Totale Pionieri: ${approvedCount} (15h: ${count15} · 30h: ${count30}) · Da approvare: ${pendingCount}`;
+
+      homeApprovedCount.textContent = String(approvedCount);
+      homePendingCount.textContent = String(pendingCount);
+      home15Count.textContent = `15 ore: ${count15}`;
+      home30Count.textContent = `30 ore: ${count30}`;
+      homeHoursNote.textContent = `Totale ore approvate: ${approvedHours}`;
+      homeMonthCaption.textContent = label;
+      homeMonthDisplay.textContent = label;
+    }
+
+    function getShareUrl() {
+      const url = new URL(window.location.href);
+      url.search = "";
+      url.hash = "";
+      return url.toString();
+    }
+
+    async function getShortOrShareUrl() {
+      const fallbackUrl = getShareUrl();
+      if (SHORT_APP_URL.trim()) {
+        return SHORT_APP_URL.trim();
+      }
+      if (!SHORTENER_ENDPOINT.trim()) {
+        return fallbackUrl;
+      }
+
+      const controller = new AbortController();
+      const timer = setTimeout(() => controller.abort(), 3500);
+      try {
+        const res = await fetch(SHORTENER_ENDPOINT.trim(), {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ url: fallbackUrl }),
+          signal: controller.signal
+        });
+        if (!res.ok) return fallbackUrl;
+        const data = await res.json();
+        const candidate = String(data?.shortUrl || data?.url || "").trim();
+        return candidate.startsWith("https://") ? candidate : fallbackUrl;
+      } catch (_) {
+        return fallbackUrl;
+      } finally {
+        clearTimeout(timer);
+      }
+    }
+
+    function setShareFeedback(msg) {
+      shareFeedback.textContent = msg;
+      clearTimeout(setShareFeedback._timer);
+      setShareFeedback._timer = setTimeout(() => {
+        shareFeedback.textContent = "";
+      }, 2600);
+    }
+
+    async function copyTextFallback(text) {
+      if (navigator.clipboard?.writeText) {
+        await navigator.clipboard.writeText(text);
+        return true;
+      }
+      const ta = document.createElement("textarea");
+      ta.value = text;
+      ta.setAttribute("readonly", "");
+      ta.style.position = "fixed";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      const ok = document.execCommand("copy");
+      ta.remove();
+      return ok;
+    }
+
+    async function shareOrCopyAppLink() {
+      setShareFeedback("Preparazione link...");
+      const shareUrl = await getShortOrShareUrl();
+      const shareData = {
+        title: "Pionieri Ausiliari PN Comina",
+        text: "Registro Mensile — Pionieri Ausiliari PN Comina",
+        url: shareUrl
+      };
+
+      if (navigator.share) {
+        try {
+          await navigator.share(shareData);
+          setShareFeedback("Link condiviso.");
+          return;
+        } catch (err) {
+          if (err?.name === "AbortError") {
+            setShareFeedback("");
+            return;
+          }
+        }
+      }
+
+      try {
+        const copied = await copyTextFallback(shareUrl);
+        setShareFeedback(copied ? "Link copiato negli appunti." : shareUrl);
+      } catch (_) {
+        setShareFeedback(shareUrl);
+      }
+    }
+
+    function closeExportMenu() {
+      exportMenu.hidden = true;
+      exportMenuBtn.setAttribute("aria-expanded", "false");
+    }
+
+    function toggleExportMenu(e) {
+      e.stopPropagation();
+      const willOpen = exportMenu.hidden;
+      exportMenu.hidden = !willOpen;
+      exportMenuBtn.setAttribute("aria-expanded", String(willOpen));
+    }
+
+    function showScreen(screen, filter = "all") {
+      const isList = screen === "list";
+      viewFilter = isList ? filter : "all";
+      homeScreen.hidden = isList;
+      listScreen.hidden = !isList;
+      bottomDock.hidden = !isList;
+      document.body.classList.toggle("home-locked", !isList);
+      applyFilterUI();
+      closeExportMenu();
+      window.scrollTo({ top: 0, behavior: "instant" });
+    }
+
+    function download(content, filename, mime) {
+      const blob = content instanceof Blob ? content : new Blob([content], { type: mime });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 3000);
+    }
+
+    function exportCsv() {
+      const rows = [["Mese", "Sezione", "Nome", "Ore"]];
+      state.approved.forEach((p) => rows.push([monthInput.value, "Pionieri", p.name, p.hours]));
+      state.pending.forEach((p) => rows.push([monthInput.value, "Da approvare", p.name, p.hours]));
+      const csv = rows
+        .map((r) => r.map((v) => `"${String(v).replace(/"/g, '""')}"`).join(";"))
+        .join("\n");
+      download(csv, `pionieri-pn-comina-${monthInput.value}.csv`, "text/csv;charset=utf-8");
+      closeExportMenu();
+    }
+
+    function exportJson() {
+      const payload = {
+        group: "Pionieri Ausiliari PN Comina",
+        month: monthInput.value,
+        approved: state.approved,
+        pending: state.pending
+      };
+      download(JSON.stringify(payload, null, 2), `pionieri-pn-comina-${monthInput.value}.json`, "application/json");
+      closeExportMenu();
+    }
+
+    function importJson(ev) {
+      const f = ev.target.files?.[0];
+      if (!f) return;
+      const r = new FileReader();
+      r.onload = () => {
+        try {
+          const d = JSON.parse(r.result);
+          if (d.month) {
+            homeMonthInput.value = d.month;
+            monthInput.value = d.month;
+          }
+          state = {
+            approved: (d.approved || []).map(normalizePerson).filter((p) => p.name),
+            pending: (d.pending || []).map(normalizePerson).filter((p) => p.name)
+          };
+          saveState();
+          render();
+          setShareFeedback(`Backup importato (${formatMonthLabel(monthInput.value)}).`);
+        } catch (_) {
+          setShareFeedback("JSON non valido.");
+          alert("JSON non valido.");
+        }
+      };
+      r.readAsText(f);
+      ev.target.value = "";
+    }
+
+    function buildPdfDoc() {
+      const { jsPDF } = window.jspdf;
+      const doc = new jsPDF
