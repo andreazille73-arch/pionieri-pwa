@@ -56,7 +56,7 @@
       height: 100%;
     }
 
-    /* Schermata introduttiva fissa senza logo e senza tasto Avanti */
+    /* Schermata introduttiva */
     .home-screen {
       height: 100%;
       display: flex;
@@ -72,7 +72,7 @@
       background: var(--card);
       border: 1px solid var(--border);
       border-radius: 22px;
-      padding: 16px 16px;
+      padding: 16px;
       box-shadow: 0 10px 28px rgba(15, 23, 42, 0.06);
     }
     .hero-card {
@@ -145,7 +145,7 @@
       font-weight: 800;
     }
 
-    /* Casella dedicata ai totali cliccabili */
+    /* Totali cliccabili */
     .totals-card {
       display: grid;
       gap: 10px;
@@ -197,9 +197,7 @@
       background: var(--primary-soft);
       border-color: var(--primary);
     }
-    .total-box-home:active {
-      transform: scale(0.97);
-    }
+    .total-box-home:active { transform: scale(0.97); }
     .total-num {
       font-size: 50px;
       line-height: 1;
@@ -207,9 +205,7 @@
       letter-spacing: -0.04em;
       color: var(--text);
     }
-    .total-box-home.highlight .total-num {
-      color: var(--primary);
-    }
+    .total-box-home.highlight .total-num { color: var(--primary); }
     .total-lbl {
       font-size: 13px;
       font-weight: 800;
@@ -260,6 +256,7 @@
       color: var(--primary-dark);
       font-size: 12.5px;
       font-weight: 800;
+      cursor: pointer;
     }
     .home-import-btn {
       background: #ffffff;
@@ -272,7 +269,7 @@
       flex-shrink: 0;
     }
     .share-feedback {
-      min-height: 15px;
+      min-height: 16px;
       text-align: center;
       font-size: 11.5px;
       font-weight: 700;
@@ -310,10 +307,7 @@
       line-height: 1.2;
       font-weight: 600;
     }
-    input[type="month"] {
-      flex: 1;
-      min-width: 0;
-    }
+    input[type="month"] { flex: 1; min-width: 0; }
     button {
       font-size: 13px;
       cursor: pointer;
@@ -348,8 +342,6 @@
       text-align: center;
       margin-bottom: 10px;
     }
-
-    /* Selettore filtri attivabili/disattivabili */
     .filter-pills {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -376,7 +368,6 @@
       border-color: #f59e0b;
       color: #92400e;
     }
-
     .filter-bar {
       display: flex;
       align-items: center;
@@ -437,22 +428,15 @@
       word-break: break-word;
       font-weight: 500;
     }
-    .hours-group, .actions-group {
-      display: flex;
-      gap: 4px;
-    }
+    .hours-group, .actions-group { display: flex; gap: 4px; }
     .hours-group button, .actions-group button {
       padding: 5px 8px;
       font-size: 12px;
       border-radius: 8px;
     }
-    .empty {
-      color: var(--muted);
-      font-size: 12px;
-      padding: 8px 2px;
-    }
+    .empty { color: var(--muted); font-size: 12px; padding: 8px 2px; }
 
-    /* Barra fissa in basso stile iOS */
+    /* Barra fissa in basso */
     .bottom-dock {
       position: fixed;
       left: 0;
@@ -471,7 +455,6 @@
       display: grid;
       grid-template-columns: repeat(4, minmax(0, 1fr));
       gap: 6px;
-      position: relative;
     }
     .dock-btn, .dock-label {
       appearance: none;
@@ -491,11 +474,7 @@
       cursor: pointer;
       min-width: 0;
     }
-    .dock-btn svg, .dock-label svg {
-      width: 18px;
-      height: 18px;
-      flex-shrink: 0;
-    }
+    .dock-btn svg, .dock-label svg { width: 18px; height: 18px; flex-shrink: 0; }
     .dock-btn.primary {
       background: var(--primary);
       color: #fff;
@@ -506,13 +485,7 @@
       transform: scale(0.95);
       background: rgba(15, 23, 42, 0.06);
     }
-    .dock-btn.primary:active { background: #1e40af; }
-
-    /* Menu a tendina Esporta (Tabella / Backup) */
-    .export-wrap {
-      position: relative;
-      min-width: 0;
-    }
+    .export-wrap { position: relative; min-width: 0; }
     .export-menu {
       position: fixed;
       left: 50%;
@@ -543,15 +516,8 @@
       font-weight: 700;
       color: var(--text);
     }
-    .export-item small {
-      color: var(--muted);
-      font-size: 11px;
-      font-weight: 600;
-    }
-    .export-item:active {
-      background: var(--primary-soft);
-      color: var(--primary-dark);
-    }
+    .export-item small { color: var(--muted); font-size: 11px; font-weight: 600; }
+    .export-item:active { background: var(--primary-soft); color: var(--primary-dark); }
 
     [hidden] { display: none !important; }
 
@@ -668,6 +634,8 @@
     </div>
   </div>
 
+  <input id="importInput" type="file" accept=".json,application/json,text/plain,*/*" style="position:fixed;left:-9999px;opacity:0;width:1px;height:1px;" />
+
   <div id="exportMenu" class="export-menu" role="menu" aria-label="Opzioni di esportazione" hidden>
     <button id="csvBtn" type="button" class="export-item" role="menuitem">
       <span>Tabella</span>
@@ -703,7 +671,6 @@
         </svg>
         <span>Importa</span>
       </button>
-      <input id="importInput" type="file" accept=".json,application/json,text/plain,*/*" style="position:fixed;left:-9999px;opacity:0;width:1px;height:1px;" />
 
       <button id="clearBtn" type="button" class="dock-btn danger">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -716,260 +683,490 @@
 
   <script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js"></script>
   <script>
-    const STORAGE_PREFIX = "pionieri_ausiliari_v1_";
-    // Inserisci qui un link breve già creato (es. reindirizzamento o shortener), oppure lascialo vuoto
-    const SHORT_APP_URL = "";
-    // Opzionale: endpoint JSON che accetta { url } e restituisce { shortUrl } (deve consentire CORS)
-    const SHORTENER_ENDPOINT = "";
+    (function () {
+      const STORAGE_PREFIX = "pionieri_ausiliari_v1_";
+      const SHORT_APP_URL = "";
+      const SHORTENER_ENDPOINT = "";
 
-    const homeScreen = document.getElementById("homeScreen");
-    const listScreen = document.getElementById("listScreen");
-    const bottomDock = document.getElementById("bottomDock");
-    const exportMenuBtn = document.getElementById("exportMenuBtn");
-    const exportMenu = document.getElementById("exportMenu");
-    const homeMonthInput = document.getElementById("homeMonthInput");
-    const homeMonthDisplay = document.getElementById("homeMonthDisplay");
-    const monthInput = document.getElementById("monthInput");
-    const sectionSelect = document.getElementById("sectionSelect");
-    const filterAllBtn = document.getElementById("filterAllBtn");
-    const filterApprovedBtn = document.getElementById("filterApprovedBtn");
-    const filterPendingBtn = document.getElementById("filterPendingBtn");
-    const filterBar = document.getElementById("filterBar");
-    const filterLabel = document.getElementById("filterLabel");
-    const approvedSection = document.getElementById("approvedSection");
-    const pendingSection = document.getElementById("pendingSection");
-    const homeApprovedCount = document.getElementById("homeApprovedCount");
-    const homePendingCount = document.getElementById("homePendingCount");
-    const home15Count = document.getElementById("home15Count");
-    const home30Count = document.getElementById("home30Count");
-    const homeHoursNote = document.getElementById("homeHoursNote");
-    const homeMonthCaption = document.getElementById("homeMonthCaption");
-    const shareAppBtn = document.getElementById("shareAppBtn");
-    const homeImportBtn = document.getElementById("homeImportBtn");
-    const shareFeedback = document.getElementById("shareFeedback");
-    const importBtn = document.getElementById("importBtn");
-    const importInput = document.getElementById("importInput");
-    const pageTitle = document.getElementById("pageTitle");
-    const totalBox = document.getElementById("totalBox");
-    const approvedList = document.getElementById("approvedList");
-    const pendingList = document.getElementById("pendingList");
+      function init() {
+        const homeScreen = document.getElementById("homeScreen");
+        const listScreen = document.getElementById("listScreen");
+        const bottomDock = document.getElementById("bottomDock");
+        const exportMenuBtn = document.getElementById("exportMenuBtn");
+        const exportMenu = document.getElementById("exportMenu");
+        const homeMonthInput = document.getElementById("homeMonthInput");
+        const homeMonthDisplay = document.getElementById("homeMonthDisplay");
+        const monthInput = document.getElementById("monthInput");
+        const sectionSelect = document.getElementById("sectionSelect");
+        const filterAllBtn = document.getElementById("filterAllBtn");
+        const filterApprovedBtn = document.getElementById("filterApprovedBtn");
+        const filterPendingBtn = document.getElementById("filterPendingBtn");
+        const filterBar = document.getElementById("filterBar");
+        const filterLabel = document.getElementById("filterLabel");
+        const approvedSection = document.getElementById("approvedSection");
+        const pendingSection = document.getElementById("pendingSection");
+        const homeApprovedCount = document.getElementById("homeApprovedCount");
+        const homePendingCount = document.getElementById("homePendingCount");
+        const home15Count = document.getElementById("home15Count");
+        const home30Count = document.getElementById("home30Count");
+        const homeHoursNote = document.getElementById("homeHoursNote");
+        const homeMonthCaption = document.getElementById("homeMonthCaption");
+        const shareAppBtn = document.getElementById("shareAppBtn");
+        const homeImportBtn = document.getElementById("homeImportBtn");
+        const shareFeedback = document.getElementById("shareFeedback");
+        const importBtn = document.getElementById("importBtn");
+        const importInput = document.getElementById("importInput");
+        const pageTitle = document.getElementById("pageTitle");
+        const totalBox = document.getElementById("totalBox");
+        const approvedList = document.getElementById("approvedList");
+        const pendingList = document.getElementById("pendingList");
 
-    let state = { approved: [], pending: [] };
-    let viewFilter = "all";
+        let state = { approved: [], pending: [] };
+        let viewFilter = "all";
 
-    function initMonth() {
-      const now = new Date();
-      const nextMonth = new Date(now.getFullYear(), now.getMonth() + 1, 1);
-      const ym = `${nextMonth.getFullYear()}-${String(nextMonth.getMonth() + 1).padStart(2, "0")}`;
-      homeMonthInput.value = ym;
-      monthInput.value = ym;
-    }
+        function initMonth() {
+          const now = new Date();
+          const nextMonth = new Date(now.getFullYear(), now.getMonth() + 1, 1);
+          const ym = nextMonth.getFullYear() + "-" + String(nextMonth.getMonth() + 1).padStart(2, "0");
+          homeMonthInput.value = ym;
+          monthInput.value = ym;
+        }
 
-    function storageKey(ym = monthInput.value) {
-      return `${STORAGE_PREFIX}${ym}`;
-    }
+        function storageKey(ym) {
+          return STORAGE_PREFIX + (ym || monthInput.value);
+        }
 
-    function loadState() {
-      try {
-        const raw = localStorage.getItem(storageKey());
-        const parsed = raw ? JSON.parse(raw) : null;
-        state = {
-          approved: Array.isArray(parsed?.approved) ? parsed.approved.map(normalizePerson) : [],
-          pending: Array.isArray(parsed?.pending) ? parsed.pending.map(normalizePerson) : []
-        };
-      } catch (_) {
-        state = { approved: [], pending: [] };
-      }
-    }
+        function normalizePerson(p) {
+          const hours = Number(p && (p.hours !== undefined ? p.hours : p.ore)) === 30 ? 30 : 15;
+          return {
+            id: (p && p.id) || (Date.now() + "_" + Math.random().toString(36).slice(2, 7)),
+            name: String((p && (p.name || p.nome)) || "").trim(),
+            hours: hours
+          };
+        }
 
-    function saveState() {
-      localStorage.setItem(storageKey(), JSON.stringify(state));
-    }
+        function loadState() {
+          try {
+            const raw = localStorage.getItem(storageKey());
+            const parsed = raw ? JSON.parse(raw) : null;
+            state = {
+              approved: parsed && Array.isArray(parsed.approved) ? parsed.approved.map(normalizePerson) : [],
+              pending: parsed && Array.isArray(parsed.pending) ? parsed.pending.map(normalizePerson) : []
+            };
+          } catch (e) {
+            state = { approved: [], pending: [] };
+          }
+        }
 
-    function formatMonthLabel(ym) {
-      const [y, m] = (ym || "2027-01").split("-").map(Number);
-      const d = new Date(y, (m || 1) - 1, 1);
-      const monthName = new Intl.DateTimeFormat("it-IT", { month: "long" }).format(d);
-      return `${monthName.toLocaleUpperCase("it-IT")} ${d.getFullYear()}`;
-    }
+        function saveState() {
+          try {
+            localStorage.setItem(storageKey(), JSON.stringify(state));
+          } catch (e) {}
+        }
 
-    function syncMonth(newYm) {
-      if (!newYm) return;
-      homeMonthInput.value = newYm;
-      monthInput.value = newYm;
-      loadState();
-      render();
-    }
+        function formatMonthLabel(ym) {
+          const parts = (ym || "2027-01").split("-").map(Number);
+          const d = new Date(parts[0] || 2027, (parts[1] || 1) - 1, 1);
+          const monthName = new Intl.DateTimeFormat("it-IT", { month: "long" }).format(d);
+          return monthName.toLocaleUpperCase("it-IT") + " " + d.getFullYear();
+        }
 
-    function normalizePerson(p) {
-      const hours = Number(p?.hours ?? p?.ore) === 30 ? 30 : 15;
-      return {
-        id: p?.id || `${Date.now()}_${Math.random().toString(36).slice(2, 7)}`,
-        name: String(p?.name || p?.nome || "").trim(),
-        hours
-      };
-    }
+        function syncMonth(newYm) {
+          if (!newYm) return;
+          homeMonthInput.value = newYm;
+          monthInput.value = newYm;
+          loadState();
+          render();
+        }
 
-    function setFilter(nextFilter) {
-      viewFilter = nextFilter;
-      applyFilterUI();
-    }
+        function setFilter(nextFilter) {
+          viewFilter = nextFilter;
+          applyFilterUI();
+        }
 
-    function applyFilterUI() {
-      const onlyApproved = viewFilter === "approved";
-      const onlyPending = viewFilter === "pending";
-      const hasFilter = onlyApproved || onlyPending;
+        function applyFilterUI() {
+          const onlyApproved = viewFilter === "approved";
+          const onlyPending = viewFilter === "pending";
+          const hasFilter = onlyApproved || onlyPending;
 
-      approvedSection.hidden = onlyPending;
-      pendingSection.hidden = onlyApproved;
-      filterBar.hidden = !hasFilter;
-      filterBar.classList.toggle("pending-mode", onlyPending);
+          approvedSection.hidden = onlyPending;
+          pendingSection.hidden = onlyApproved;
+          filterBar.hidden = !hasFilter;
+          filterBar.classList.toggle("pending-mode", onlyPending);
 
-      filterAllBtn.classList.toggle("is-active", viewFilter === "all");
-      filterApprovedBtn.classList.toggle("is-active", onlyApproved);
-      filterPendingBtn.classList.toggle("is-active", onlyPending);
+          filterAllBtn.classList.toggle("is-active", viewFilter === "all");
+          filterApprovedBtn.classList.toggle("is-active", onlyApproved);
+          filterPendingBtn.classList.toggle("is-active", onlyPending);
 
-      filterAllBtn.setAttribute("aria-pressed", String(viewFilter === "all"));
-      filterApprovedBtn.setAttribute("aria-pressed", String(onlyApproved));
-      filterPendingBtn.setAttribute("aria-pressed", String(onlyPending));
+          if (onlyApproved) {
+            filterLabel.textContent = "Filtro attivo: solo Pionieri approvati";
+            sectionSelect.value = "approved";
+          } else if (onlyPending) {
+            filterLabel.textContent = "Filtro attivo: solo Da approvare";
+            sectionSelect.value = "pending";
+          }
+        }
 
-      if (onlyApproved) {
-        filterLabel.textContent = "Filtro attivo: solo Pionieri approvati";
-        sectionSelect.value = "approved";
-      } else if (onlyPending) {
-        filterLabel.textContent = "Filtro attivo: solo Da approvare";
-        sectionSelect.value = "pending";
-      }
-    }
+        function renderSection(container, list, sectionKey) {
+          container.innerHTML = "";
+          if (!list.length) {
+            const div = document.createElement("div");
+            div.className = "empty";
+            div.textContent = "Nessun nominativo.";
+            container.appendChild(div);
+            return;
+          }
 
-    function renderSection(container, list, sectionKey) {
-      container.innerHTML = "";
-      if (!list.length) {
-        const div = document.createElement("div");
-        div.className = "empty";
-        div.textContent = "Nessun nominativo.";
-        container.appendChild(div);
-        return;
-      }
+          list.forEach(function (person, idx) {
+            const row = document.createElement("div");
+            row.className = "person";
 
-      list.forEach((person, idx) => {
-        const row = document.createElement("div");
-        row.className = "person";
+            const nameEl = document.createElement("div");
+            nameEl.className = "person-name";
+            nameEl.textContent = person.name;
 
-        const nameEl = document.createElement("div");
-        nameEl.className = "person-name";
-        nameEl.textContent = person.name;
+            const hoursGroup = document.createElement("div");
+            hoursGroup.className = "hours-group";
+            [15, 30].forEach(function (h) {
+              const btn = document.createElement("button");
+              btn.type = "button";
+              btn.textContent = String(h);
+              btn.className = person.hours === h ? "active" : "";
+              btn.addEventListener("click", function () {
+                person.hours = h;
+                saveState();
+                render();
+              });
+              hoursGroup.appendChild(btn);
+            });
 
-        const hoursGroup = document.createElement("div");
-        hoursGroup.className = "hours-group";
-        [15, 30].forEach((h) => {
-          const btn = document.createElement("button");
-          btn.type = "button";
-          btn.textContent = String(h);
-          btn.className = person.hours === h ? "active" : "";
-          btn.addEventListener("click", () => {
-            person.hours = h;
+            const actions = document.createElement("div");
+            actions.className = "actions-group";
+
+            const moveBtn = document.createElement("button");
+            moveBtn.type = "button";
+            moveBtn.textContent = "⇄";
+            moveBtn.title = "Sposta sezione";
+            moveBtn.addEventListener("click", function () {
+              const moved = state[sectionKey].splice(idx, 1)[0];
+              const target = sectionKey === "approved" ? "pending" : "approved";
+              state[target].push(moved);
+              saveState();
+              render();
+            });
+
+            const delBtn = document.createElement("button");
+            delBtn.type = "button";
+            delBtn.textContent = "×";
+            delBtn.title = "Rimuovi";
+            delBtn.addEventListener("click", function () {
+              state[sectionKey].splice(idx, 1);
+              saveState();
+              render();
+            });
+
+            actions.appendChild(moveBtn);
+            actions.appendChild(delBtn);
+            row.appendChild(nameEl);
+            row.appendChild(hoursGroup);
+            row.appendChild(actions);
+            container.appendChild(row);
+          });
+        }
+
+        function render() {
+          const label = formatMonthLabel(monthInput.value);
+          pageTitle.textContent = "Pionieri Ausiliari PN Comina — " + label;
+          renderSection(approvedList, state.approved, "approved");
+          renderSection(pendingList, state.pending, "pending");
+          applyFilterUI();
+
+          const approvedCount = state.approved.length;
+          const pendingCount = state.pending.length;
+          const count15 = state.approved.filter(function (p) { return Number(p.hours) === 15; }).length;
+          const count30 = state.approved.filter(function (p) { return Number(p.hours) === 30; }).length;
+          const approvedHours = state.approved.reduce(function (sum, p) { return sum + (Number(p.hours) || 0); }, 0);
+
+          totalBox.textContent = "Totale Pionieri: " + approvedCount + " (15h: " + count15 + " · 30h: " + count30 + ") · Da approvare: " + pendingCount;
+          homeApprovedCount.textContent = String(approvedCount);
+          homePendingCount.textContent = String(pendingCount);
+          home15Count.textContent = "15 ore: " + count15;
+          home30Count.textContent = "30 ore: " + count30;
+          homeHoursNote.textContent = "Totale ore approvate: " + approvedHours;
+          homeMonthCaption.textContent = label;
+          homeMonthDisplay.textContent = label;
+        }
+
+        function getShareUrl() {
+          const url = new URL(window.location.href);
+          url.search = "";
+          url.hash = "";
+          return url.toString();
+        }
+
+        function setShareFeedback(msg) {
+          shareFeedback.textContent = msg;
+          clearTimeout(setShareFeedback._timer);
+          setShareFeedback._timer = setTimeout(function () {
+            shareFeedback.textContent = "";
+          }, 2600);
+        }
+
+        async function shareOrCopyAppLink() {
+          const shareUrl = SHORT_APP_URL.trim() || getShareUrl();
+          if (navigator.share) {
+            try {
+              await navigator.share({
+                title: "Pionieri Ausiliari PN Comina",
+                text: "Registro Mensile — Pionieri Ausiliari PN Comina",
+                url: shareUrl
+              });
+              setShareFeedback("Link condiviso.");
+              return;
+            } catch (err) {
+              if (err && err.name === "AbortError") return;
+            }
+          }
+          try {
+            await navigator.clipboard.writeText(shareUrl);
+            setShareFeedback("Link copiato negli appunti.");
+          } catch (e) {
+            setShareFeedback(shareUrl);
+          }
+        }
+
+        function closeExportMenu() {
+          exportMenu.hidden = true;
+          exportMenuBtn.setAttribute("aria-expanded", "false");
+        }
+
+        function toggleExportMenu(e) {
+          e.stopPropagation();
+          const willOpen = exportMenu.hidden;
+          exportMenu.hidden = !willOpen;
+          exportMenuBtn.setAttribute("aria-expanded", String(willOpen));
+        }
+
+        function showScreen(screen, filter) {
+          const isList = screen === "list";
+          viewFilter = isList ? (filter || "all") : "all";
+          homeScreen.hidden = isList;
+          listScreen.hidden = !isList;
+          bottomDock.hidden = !isList;
+          document.body.classList.toggle("home-locked", !isList);
+          applyFilterUI();
+          closeExportMenu();
+          window.scrollTo(0, 0);
+        }
+
+        function download(content, filename, mime) {
+          const blob = content instanceof Blob ? content : new Blob([content], { type: mime });
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement("a");
+          a.href = url;
+          a.download = filename;
+          document.body.appendChild(a);
+          a.click();
+          a.remove();
+          setTimeout(function () { URL.revokeObjectURL(url); }, 3000);
+        }
+
+        function exportCsv() {
+          const rows = [["Mese", "Sezione", "Nome", "Ore"]];
+          state.approved.forEach(function (p) { rows.push([monthInput.value, "Pionieri", p.name, p.hours]); });
+          state.pending.forEach(function (p) { rows.push([monthInput.value, "Da approvare", p.name, p.hours]); });
+          const csv = rows.map(function (r) {
+            return r.map(function (v) { return '"' + String(v).replace(/"/g, '""') + '"'; }).join(";");
+          }).join("\n");
+          download(csv, "pionieri-pn-comina-" + monthInput.value + ".csv", "text/csv;charset=utf-8");
+          closeExportMenu();
+        }
+
+        function exportJson() {
+          const payload = {
+            group: "Pionieri Ausiliari PN Comina",
+            month: monthInput.value,
+            approved: state.approved,
+            pending: state.pending
+          };
+          download(JSON.stringify(payload, null, 2), "pionieri-pn-comina-" + monthInput.value + ".json", "application/json");
+          closeExportMenu();
+        }
+
+        function importJson(ev) {
+          const f = ev.target.files && ev.target.files[0];
+          if (!f) return;
+          const r = new FileReader();
+          r.onload = function () {
+            try {
+              const d = JSON.parse(r.result);
+              if (d.month) {
+                homeMonthInput.value = d.month;
+                monthInput.value = d.month;
+              }
+              state = {
+                approved: (d.approved || []).map(normalizePerson).filter(function (p) { return p.name; }),
+                pending: (d.pending || []).map(normalizePerson).filter(function (p) { return p.name; })
+              };
+              saveState();
+              render();
+              setShareFeedback("Backup importato (" + formatMonthLabel(monthInput.value) + ").");
+            } catch (e) {
+              setShareFeedback("JSON non valido.");
+              alert("JSON non valido.");
+            }
+          };
+          r.readAsText(f);
+          ev.target.value = "";
+        }
+
+        async function sharePdf() {
+          closeExportMenu();
+          if (!window.jspdf || !window.jspdf.jsPDF) {
+            alert("Libreria PDF non disponibile al momento.");
+            return;
+          }
+          try {
+            const doc = new window.jspdf.jsPDF({ unit: "pt", format: "a4" });
+            const label = formatMonthLabel(monthInput.value);
+            const allApproved = state.approved || [];
+            const allPending = state.pending || [];
+            const count15 = allApproved.filter(function (p) { return Number(p.hours) === 15; }).length;
+            const count30 = allApproved.filter(function (p) { return Number(p.hours) === 30; }).length;
+
+            doc.setFontSize(15);
+            doc.setTextColor(15, 23, 42);
+            doc.text("Pionieri Ausiliari PN Comina — " + label, 40, 48);
+            doc.setFontSize(11);
+            doc.text("Totale Pionieri: " + allApproved.length + " (15h: " + count15 + " · 30h: " + count30 + ") · Da approvare: " + allPending.length, 40, 66);
+
+            let y = 98;
+            [
+              { title: "Pionieri", items: allApproved, isPending: false },
+              { title: "Da approvare", items: allPending, isPending: true }
+            ].forEach(function (sec) {
+              if (sec.isPending) {
+                y += 14;
+                if (y > 720) { doc.addPage(); y = 52; }
+                doc.setDrawColor(203, 213, 225);
+                doc.line(40, y, 555, y);
+                y += 26;
+              }
+              doc.setFontSize(12);
+              doc.setTextColor(sec.isPending ? 146 : 30, sec.isPending ? 64 : 58, sec.isPending ? 14 : 138);
+              doc.text(sec.title + " (" + sec.items.length + ")", 40, y);
+              y += 18;
+              doc.setFontSize(11);
+              doc.setTextColor(15, 23, 42);
+              if (!sec.items.length) {
+                doc.text("Nessun nominativo.", 52, y);
+                y += 24;
+                return;
+              }
+              sec.items.forEach(function (p, i) {
+                if (y > 760) { doc.addPage(); y = 52; }
+                doc.text((i + 1) + ". " + p.name + " — " + p.hours + " ore", 52, y);
+                y += 18;
+              });
+              y += 10;
+            });
+
+            const filename = "pionieri-pn-comina-" + monthInput.value + ".pdf";
+            const blob = doc.output("blob");
+            const file = new File([blob], filename, { type: "application/pdf" });
+            if (navigator.canShare && navigator.canShare({ files: [file] })) {
+              await navigator.share({ title: pageTitle.textContent, files: [file] });
+            } else {
+              download(blob, filename, "application/pdf");
+            }
+          } catch (err) {
+            if (!err || err.name !== "AbortError") alert("Impossibile condividere il PDF.");
+          }
+        }
+
+        // Eventi
+        shareAppBtn.addEventListener("click", shareOrCopyAppLink);
+        homeImportBtn.addEventListener("click", function () { importInput.click(); });
+        importBtn.addEventListener("click", function () { closeExportMenu(); importInput.click(); });
+        importInput.addEventListener("change", importJson);
+        document.getElementById("openApprovedBtn").addEventListener("click", function () { showScreen("list", "approved"); });
+        document.getElementById("openPendingBtn").addEventListener("click", function () { showScreen("list", "pending"); });
+        filterAllBtn.addEventListener("click", function () { setFilter("all"); });
+        filterApprovedBtn.addEventListener("click", function () { setFilter(viewFilter === "approved" ? "all" : "approved"); });
+        filterPendingBtn.addEventListener("click", function () { setFilter(viewFilter === "pending" ? "all" : "pending"); });
+        document.getElementById("showAllSectionsBtn").addEventListener("click", function () { setFilter("all"); });
+        document.getElementById("backHomeBtn").addEventListener("click", function () { showScreen("home"); });
+        exportMenuBtn.addEventListener("click", toggleExportMenu);
+        homeMonthInput.addEventListener("change", function (e) { syncMonth(e.target.value); });
+        monthInput.addEventListener("change", function (e) { syncMonth(e.target.value); });
+
+        document.addEventListener("click", function (e) {
+          if (!exportMenu.hidden && !exportMenu.contains(e.target) && e.target !== exportMenuBtn) {
+            closeExportMenu();
+          }
+        });
+
+        document.getElementById("addForm").addEventListener("submit", function (e) {
+          e.preventDefault();
+          const nameInput = document.getElementById("nameInput");
+          const name = nameInput.value.trim();
+          if (!name) return;
+          const target = sectionSelect.value === "pending" ? "pending" : "approved";
+          state[target].push(normalizePerson({ name: name, hours: 15 }));
+          nameInput.value = "";
+          saveState();
+          render();
+        });
+
+        document.getElementById("copyPrevBtn").addEventListener("click", function () {
+          const parts = monthInput.value.split("-").map(Number);
+          const prev = new Date(parts[0], parts[1] - 2, 1);
+          const prevKey = STORAGE_PREFIX + prev.getFullYear() + "-" + String(prev.getMonth() + 1).padStart(2, "0");
+          try {
+            const raw = localStorage.getItem(prevKey);
+            if (!raw) { alert("Nessun dato nel mese precedente."); return; }
+            const parsed = JSON.parse(raw);
+            state = {
+              approved: (parsed.approved || []).map(normalizePerson),
+              pending: (parsed.pending || []).map(normalizePerson)
+            };
             saveState();
             render();
+          } catch (e) {
+            alert("Impossibile copiare il mese precedente.");
+          }
+        });
+
+        document.getElementById("clearBtn").addEventListener("click", function () {
+          closeExportMenu();
+          if (!confirm("Svuotare i dati del mese corrente?")) return;
+          state = { approved: [], pending: [] };
+          saveState();
+          render();
+        });
+
+        document.getElementById("sharePdfBtn").addEventListener("click", sharePdf);
+        document.getElementById("csvBtn").addEventListener("click", exportCsv);
+        document.getElementById("jsonBtn").addEventListener("click", exportJson);
+
+        if ("serviceWorker" in navigator) {
+          window.addEventListener("load", function () {
+            navigator.serviceWorker.register("./sw.js").catch(function () {});
           });
-          hoursGroup.appendChild(btn);
-        });
+        }
 
-        const actions = document.createElement("div");
-        actions.className = "actions-group";
-
-        const moveBtn = document.createElement("button");
-        moveBtn.type = "button";
-        moveBtn.textContent = "⇄";
-        moveBtn.title = "Sposta sezione";
-        moveBtn.addEventListener("click", () => {
-          const [moved] = state[sectionKey].splice(idx, 1);
-          const target = sectionKey === "approved" ? "pending" : "approved";
-          state[target].push(moved);
-          saveState();
-          render();
-        });
-
-        const delBtn = document.createElement("button");
-        delBtn.type = "button";
-        delBtn.textContent = "×";
-        delBtn.title = "Rimuovi";
-        delBtn.addEventListener("click", () => {
-          state[sectionKey].splice(idx, 1);
-          saveState();
-          render();
-        });
-
-        actions.append(moveBtn, delBtn);
-        row.append(nameEl, hoursGroup, actions);
-        container.appendChild(row);
-      });
-    }
-
-    function render() {
-      const label = formatMonthLabel(monthInput.value);
-      pageTitle.textContent = `Pionieri Ausiliari PN Comina — ${label}`;
-      renderSection(approvedList, state.approved, "approved");
-      renderSection(pendingList, state.pending, "pending");
-      applyFilterUI();
-
-      const approvedCount = state.approved.length;
-      const pendingCount = state.pending.length;
-      const count15 = state.approved.filter((p) => Number(p.hours) === 15).length;
-      const count30 = state.approved.filter((p) => Number(p.hours) === 30).length;
-      const approvedHours = state.approved.reduce((sum, p) => sum + (Number(p.hours) || 0), 0);
-
-      totalBox.textContent = `Totale Pionieri: ${approvedCount} (15h: ${count15} · 30h: ${count30}) · Da approvare: ${pendingCount}`;
-
-      homeApprovedCount.textContent = String(approvedCount);
-      homePendingCount.textContent = String(pendingCount);
-      home15Count.textContent = `15 ore: ${count15}`;
-      home30Count.textContent = `30 ore: ${count30}`;
-      homeHoursNote.textContent = `Totale ore approvate: ${approvedHours}`;
-      homeMonthCaption.textContent = label;
-      homeMonthDisplay.textContent = label;
-    }
-
-    function getShareUrl() {
-      const url = new URL(window.location.href);
-      url.search = "";
-      url.hash = "";
-      return url.toString();
-    }
-
-    async function getShortOrShareUrl() {
-      const fallbackUrl = getShareUrl();
-      if (SHORT_APP_URL.trim()) {
-        return SHORT_APP_URL.trim();
-      }
-      if (!SHORTENER_ENDPOINT.trim()) {
-        return fallbackUrl;
+        initMonth();
+        loadState();
+        render();
+        showScreen("home");
       }
 
-      const controller = new AbortController();
-      const timer = setTimeout(() => controller.abort(), 3500);
-      try {
-        const res = await fetch(SHORTENER_ENDPOINT.trim(), {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ url: fallbackUrl }),
-          signal: controller.signal
-        });
-        if (!res.ok) return fallbackUrl;
-        const data = await res.json();
-        const candidate = String(data?.shortUrl || data?.url || "").trim();
-        return candidate.startsWith("https://") ? candidate : fallbackUrl;
-      } catch (_) {
-        return fallbackUrl;
-      } finally {
-        clearTimeout(timer);
+      if (document.readyState === "loading") {
+        document.addEventListener("DOMContentLoaded", init);
+      } else {
+        init();
       }
-    }
-
-    function setShareFeedback(msg) {
-      shareFeedback.textContent = msg;
-      clearTimeout(setShareFeedback._timer);
-      setShareFeedback._timer = setTimeout(() => {
-        shareFeedback.textContent = "";
-      }, 260
-      
+    })();
+  </script>
+</body>
+</html>
