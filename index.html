@@ -680,13 +680,13 @@
         </button>
       </div>
 
-      <label class="dock-label">
+      <button id="importBtn" type="button" class="dock-label">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
           <path d="M12 15V3"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/>
         </svg>
         <span>Importa</span>
-        <input id="importInput" type="file" accept="application/json,.json" hidden />
-      </label>
+      </button>
+      <input id="importInput" type="file" accept=".json,application/json,text/plain,*/*" style="position:fixed;left:-9999px;opacity:0;width:1px;height:1px;" />
 
       <button id="clearBtn" type="button" class="dock-btn danger">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -729,6 +729,8 @@
     const homeMonthCaption = document.getElementById("homeMonthCaption");
     const shareAppBtn = document.getElementById("shareAppBtn");
     const shareFeedback = document.getElementById("shareFeedback");
+    const importBtn = document.getElementById("importBtn");
+    const importInput = document.getElementById("importInput");
     const pageTitle = document.getElementById("pageTitle");
     const totalBox = document.getElementById("totalBox");
     const approvedList = document.getElementById("approvedList");
@@ -1199,58 +1201,4 @@
       if (e.key === "Escape") closeExportMenu();
     });
 
-    document.getElementById("addForm").addEventListener("submit", (e) => {
-      e.preventDefault();
-      const nameInput = document.getElementById("nameInput");
-      const name = nameInput.value.trim();
-      if (!name) return;
-      const target = sectionSelect.value === "pending" ? "pending" : "approved";
-      state[target].push(normalizePerson({ name, hours: 15 }));
-      nameInput.value = "";
-      saveState();
-      render();
-    });
-
-    document.getElementById("copyPrevBtn").addEventListener("click", () => {
-      const [y, m] = monthInput.value.split("-").map(Number);
-      const prev = new Date(y, m - 2, 1);
-      const prevKey = `${STORAGE_PREFIX}${prev.getFullYear()}-${String(prev.getMonth() + 1).padStart(2, "0")}`;
-      try {
-        const raw = localStorage.getItem(prevKey);
-        if (!raw) { alert("Nessun dato nel mese precedente."); return; }
-        const parsed = JSON.parse(raw);
-        state = {
-          approved: (parsed.approved || []).map(normalizePerson),
-          pending: (parsed.pending || []).map(normalizePerson)
-        };
-        saveState();
-        render();
-      } catch (_) {
-        alert("Impossibile copiare il mese precedente.");
-      }
-    });
-
-    document.getElementById("clearBtn").addEventListener("click", () => {
-      closeExportMenu();
-      if (!confirm("Svuotare i dati del mese corrente?")) return;
-      state = { approved: [], pending: [] };
-      saveState();
-      render();
-    });
-
-    document.getElementById("sharePdfBtn").addEventListener("click", sharePdf);
-    document.getElementById("csvBtn").addEventListener("click", exportCsv);
-    document.getElementById("jsonBtn").addEventListener("click", exportJson);
-    document.getElementById("importInput").addEventListener("change", importJson);
-
-    if ("serviceWorker" in navigator) {
-      window.addEventListener("load", () => navigator.serviceWorker.register("./sw.js"));
-    }
-
-    initMonth();
-    loadState();
-    render();
-    showScreen("home");
-  </script>
-</body>
-</html>
+    document.getElementById("addForm").addEventListener("submit", (
