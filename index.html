@@ -113,36 +113,20 @@
       font-weight: 700;
       color: var(--primary-dark);
     }
-    .month-picker-overlay .month-trigger {
-      position: relative;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
+    .month-select-row {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 8px;
+    }
+    .month-select-row select {
       background: #ffffff;
       border: 1px solid #bfdbfe;
       border-radius: 12px;
-      padding: 10px 14px;
-    }
-    .month-picker-overlay input[type="month"] {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      opacity: 0;
-      cursor: pointer;
-    }
-    .month-display {
+      padding: 10px 12px;
       font-size: 15px;
       font-weight: 800;
       color: var(--primary-dark);
-      line-height: 1.2;
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
-    }
-    .month-chevron {
-      color: var(--primary);
-      font-size: 14px;
-      font-weight: 800;
+      cursor: pointer;
     }
 
     /* Totali cliccabili */
@@ -297,6 +281,18 @@
       white-space: nowrap;
       flex-shrink: 0;
     }
+    .list-month-selects {
+      display: flex;
+      gap: 4px;
+      flex: 1;
+      min-width: 0;
+    }
+    .list-month-selects select {
+      min-width: 0;
+      padding: 8px 6px;
+      font-size: 14px;
+    }
+    #listMonthSelect { flex: 1; }
     button, select, input[type="text"], input[type="month"] {
       border: 1px solid var(--border);
       background: #fff;
@@ -307,7 +303,6 @@
       line-height: 1.2;
       font-weight: 600;
     }
-    input[type="month"] { flex: 1; min-width: 0; }
     button {
       font-size: 13px;
       cursor: pointer;
@@ -537,12 +532,31 @@
           <div class="hero-kicker">Registro Mensile</div>
           <h1 class="hero-title">Pionieri Ausiliari PN Comina</h1>
 
-          <div class="month-picker-box month-picker-overlay">
-            <label for="homeMonthInput">Anno e mese</label>
-            <div class="month-trigger">
-              <span id="homeMonthDisplay" class="month-display">GENNAIO 2027</span>
-              <span class="month-chevron">▾</span>
-              <input id="homeMonthInput" type="month" aria-label="Anno e mese" />
+          <div class="month-picker-box">
+            <label for="homeMonthSelect">Anno e mese</label>
+            <div class="month-select-row">
+              <select id="homeMonthSelect" aria-label="Mese">
+                <option value="01">GENNAIO</option>
+                <option value="02">FEBBRAIO</option>
+                <option value="03">MARZO</option>
+                <option value="04">APRILE</option>
+                <option value="05">MAGGIO</option>
+                <option value="06">GIUGNO</option>
+                <option value="07">LUGLIO</option>
+                <option value="08">AGOSTO</option>
+                <option value="09">SETTEMBRE</option>
+                <option value="10">OTTOBRE</option>
+                <option value="11">NOVEMBRE</option>
+                <option value="12">DICEMBRE</option>
+              </select>
+              <select id="homeYearSelect" aria-label="Anno">
+                <option value="2025">2025</option>
+                <option value="2026">2026</option>
+                <option value="2027">2027</option>
+                <option value="2028">2028</option>
+                <option value="2029">2029</option>
+                <option value="2030">2030</option>
+              </select>
             </div>
           </div>
         </div>
@@ -593,7 +607,30 @@
     <div id="listScreen" hidden>
       <div class="top-bar">
         <button id="backHomeBtn" type="button" class="home-btn">← Home</button>
-        <input id="monthInput" type="month" aria-label="Mese e anno" />
+        <div class="list-month-selects">
+          <select id="listMonthSelect" aria-label="Mese">
+            <option value="01">Gen</option>
+            <option value="02">Feb</option>
+            <option value="03">Mar</option>
+            <option value="04">Apr</option>
+            <option value="05">Mag</option>
+            <option value="06">Giu</option>
+            <option value="07">Lug</option>
+            <option value="08">Ago</option>
+            <option value="09">Set</option>
+            <option value="10">Ott</option>
+            <option value="11">Nov</option>
+            <option value="12">Dic</option>
+          </select>
+          <select id="listYearSelect" aria-label="Anno">
+            <option value="2025">2025</option>
+            <option value="2026">2026</option>
+            <option value="2027">2027</option>
+            <option value="2028">2028</option>
+            <option value="2029">2029</option>
+            <option value="2030">2030</option>
+          </select>
+        </div>
         <button id="copyPrevBtn" type="button">Copia prec.</button>
       </div>
 
@@ -686,7 +723,6 @@
     (function () {
       const STORAGE_PREFIX = "pionieri_ausiliari_v1_";
       const SHORT_APP_URL = "";
-      const SHORTENER_ENDPOINT = "";
 
       function init() {
         const homeScreen = document.getElementById("homeScreen");
@@ -694,9 +730,10 @@
         const bottomDock = document.getElementById("bottomDock");
         const exportMenuBtn = document.getElementById("exportMenuBtn");
         const exportMenu = document.getElementById("exportMenu");
-        const homeMonthInput = document.getElementById("homeMonthInput");
-        const homeMonthDisplay = document.getElementById("homeMonthDisplay");
-        const monthInput = document.getElementById("monthInput");
+        const homeMonthSelect = document.getElementById("homeMonthSelect");
+        const homeYearSelect = document.getElementById("homeYearSelect");
+        const listMonthSelect = document.getElementById("listMonthSelect");
+        const listYearSelect = document.getElementById("listYearSelect");
         const sectionSelect = document.getElementById("sectionSelect");
         const filterAllBtn = document.getElementById("filterAllBtn");
         const filterApprovedBtn = document.getElementById("filterApprovedBtn");
@@ -721,19 +758,30 @@
         const approvedList = document.getElementById("approvedList");
         const pendingList = document.getElementById("pendingList");
 
+        let currentYm = "2027-01";
         let state = { approved: [], pending: [] };
         let viewFilter = "all";
+
+        function setSelects(ym) {
+          const parts = (ym || "2027-01").split("-");
+          const y = parts[0] || "2027";
+          const m = parts[1] || "01";
+          homeYearSelect.value = y;
+          homeMonthSelect.value = m;
+          listYearSelect.value = y;
+          listMonthSelect.value = m;
+          currentYm = y + "-" + m;
+        }
 
         function initMonth() {
           const now = new Date();
           const nextMonth = new Date(now.getFullYear(), now.getMonth() + 1, 1);
           const ym = nextMonth.getFullYear() + "-" + String(nextMonth.getMonth() + 1).padStart(2, "0");
-          homeMonthInput.value = ym;
-          monthInput.value = ym;
+          setSelects(ym);
         }
 
         function storageKey(ym) {
-          return STORAGE_PREFIX + (ym || monthInput.value);
+          return STORAGE_PREFIX + (ym || currentYm);
         }
 
         function normalizePerson(p) {
@@ -765,7 +813,7 @@
         }
 
         function formatMonthLabel(ym) {
-          const parts = (ym || "2027-01").split("-").map(Number);
+          const parts = (ym || currentYm).split("-").map(Number);
           const d = new Date(parts[0] || 2027, (parts[1] || 1) - 1, 1);
           const monthName = new Intl.DateTimeFormat("it-IT", { month: "long" }).format(d);
           return monthName.toLocaleUpperCase("it-IT") + " " + d.getFullYear();
@@ -773,8 +821,7 @@
 
         function syncMonth(newYm) {
           if (!newYm) return;
-          homeMonthInput.value = newYm;
-          monthInput.value = newYm;
+          setSelects(newYm);
           loadState();
           render();
         }
@@ -875,7 +922,7 @@
         }
 
         function render() {
-          const label = formatMonthLabel(monthInput.value);
+          const label = formatMonthLabel(currentYm);
           pageTitle.textContent = "Pionieri Ausiliari PN Comina — " + label;
           renderSection(approvedList, state.approved, "approved");
           renderSection(pendingList, state.pending, "pending");
@@ -894,7 +941,6 @@
           home30Count.textContent = "30 ore: " + count30;
           homeHoursNote.textContent = "Totale ore approvate: " + approvedHours;
           homeMonthCaption.textContent = label;
-          homeMonthDisplay.textContent = label;
         }
 
         function getShareUrl() {
@@ -973,23 +1019,23 @@
 
         function exportCsv() {
           const rows = [["Mese", "Sezione", "Nome", "Ore"]];
-          state.approved.forEach(function (p) { rows.push([monthInput.value, "Pionieri", p.name, p.hours]); });
-          state.pending.forEach(function (p) { rows.push([monthInput.value, "Da approvare", p.name, p.hours]); });
+          state.approved.forEach(function (p) { rows.push([currentYm, "Pionieri", p.name, p.hours]); });
+          state.pending.forEach(function (p) { rows.push([currentYm, "Da approvare", p.name, p.hours]); });
           const csv = rows.map(function (r) {
             return r.map(function (v) { return '"' + String(v).replace(/"/g, '""') + '"'; }).join(";");
           }).join("\n");
-          download(csv, "pionieri-pn-comina-" + monthInput.value + ".csv", "text/csv;charset=utf-8");
+          download(csv, "pionieri-pn-comina-" + currentYm + ".csv", "text/csv;charset=utf-8");
           closeExportMenu();
         }
 
         function exportJson() {
           const payload = {
             group: "Pionieri Ausiliari PN Comina",
-            month: monthInput.value,
+            month: currentYm,
             approved: state.approved,
             pending: state.pending
           };
-          download(JSON.stringify(payload, null, 2), "pionieri-pn-comina-" + monthInput.value + ".json", "application/json");
+          download(JSON.stringify(payload, null, 2), "pionieri-pn-comina-" + currentYm + ".json", "application/json");
           closeExportMenu();
         }
 
@@ -1001,8 +1047,7 @@
             try {
               const d = JSON.parse(r.result);
               if (d.month) {
-                homeMonthInput.value = d.month;
-                monthInput.value = d.month;
+                setSelects(d.month);
               }
               state = {
                 approved: (d.approved || []).map(normalizePerson).filter(function (p) { return p.name; }),
@@ -1010,7 +1055,7 @@
               };
               saveState();
               render();
-              setShareFeedback("Backup importato (" + formatMonthLabel(monthInput.value) + ").");
+              setShareFeedback("Backup importato (" + formatMonthLabel(currentYm) + ").");
             } catch (e) {
               setShareFeedback("JSON non valido.");
               alert("JSON non valido.");
@@ -1028,7 +1073,7 @@
           }
           try {
             const doc = new window.jspdf.jsPDF({ unit: "pt", format: "a4" });
-            const label = formatMonthLabel(monthInput.value);
+            const label = formatMonthLabel(currentYm);
             const allApproved = state.approved || [];
             const allPending = state.pending || [];
             const count15 = allApproved.filter(function (p) { return Number(p.hours) === 15; }).length;
@@ -1071,7 +1116,7 @@
               y += 10;
             });
 
-            const filename = "pionieri-pn-comina-" + monthInput.value + ".pdf";
+            const filename = "pionieri-pn-comina-" + currentYm + ".pdf";
             const blob = doc.output("blob");
             const file = new File([blob], filename, { type: "application/pdf" });
             if (navigator.canShare && navigator.canShare({ files: [file] })) {
@@ -1085,6 +1130,11 @@
         }
 
         // Eventi
+        homeMonthSelect.addEventListener("change", function () { syncMonth(homeYearSelect.value + "-" + homeMonthSelect.value); });
+        homeYearSelect.addEventListener("change", function () { syncMonth(homeYearSelect.value + "-" + homeMonthSelect.value); });
+        listMonthSelect.addEventListener("change", function () { syncMonth(listYearSelect.value + "-" + listMonthSelect.value); });
+        listYearSelect.addEventListener("change", function () { syncMonth(listYearSelect.value + "-" + listMonthSelect.value); });
+
         shareAppBtn.addEventListener("click", shareOrCopyAppLink);
         homeImportBtn.addEventListener("click", function () { importInput.click(); });
         importBtn.addEventListener("click", function () { closeExportMenu(); importInput.click(); });
@@ -1097,8 +1147,6 @@
         document.getElementById("showAllSectionsBtn").addEventListener("click", function () { setFilter("all"); });
         document.getElementById("backHomeBtn").addEventListener("click", function () { showScreen("home"); });
         exportMenuBtn.addEventListener("click", toggleExportMenu);
-        homeMonthInput.addEventListener("change", function (e) { syncMonth(e.target.value); });
-        monthInput.addEventListener("change", function (e) { syncMonth(e.target.value); });
 
         document.addEventListener("click", function (e) {
           if (!exportMenu.hidden && !exportMenu.contains(e.target) && e.target !== exportMenuBtn) {
@@ -1119,7 +1167,7 @@
         });
 
         document.getElementById("copyPrevBtn").addEventListener("click", function () {
-          const parts = monthInput.value.split("-").map(Number);
+          const parts = currentYm.split("-").map(Number);
           const prev = new Date(parts[0], parts[1] - 2, 1);
           const prevKey = STORAGE_PREFIX + prev.getFullYear() + "-" + String(prev.getMonth() + 1).padStart(2, "0");
           try {
