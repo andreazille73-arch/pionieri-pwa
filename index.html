@@ -19,6 +19,9 @@
       --primary-dark: #1e3a8a;
       --primary-soft: #eff6ff;
       --gold: #b45309;
+      --teal: #0f766e;
+      --teal-soft: #f0fdfa;
+      --teal-border: #99f6e4;
       --danger: #dc2626;
       --border: #e2e8f0;
       --dock-bg: rgba(255, 255, 255, 0.92);
@@ -195,6 +198,20 @@
       font-weight: 800;
       color: var(--primary-dark);
     }
+    .continuous-home-btn {
+      appearance: none;
+      width: 100%;
+      background: var(--teal-soft);
+      border: 1px solid var(--teal-border);
+      color: var(--teal);
+      border-radius: 12px;
+      padding: 8px 12px;
+      font-size: 13px;
+      font-weight: 800;
+      cursor: pointer;
+      transition: transform 0.08s ease;
+    }
+    .continuous-home-btn:active { transform: scale(0.98); }
     .tap-hint {
       text-align: center;
       font-size: 11.5px;
@@ -339,8 +356,8 @@
     }
     .filter-pills {
       display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 6px;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 5px;
       margin-bottom: 8px;
     }
     .filter-pill {
@@ -348,15 +365,21 @@
       background: #f8fafc;
       color: var(--muted);
       border-radius: 10px;
-      padding: 7px 6px;
-      font-size: 12px;
+      padding: 7px 4px;
+      font-size: 11px;
       font-weight: 700;
       text-align: center;
+      white-space: nowrap;
     }
     .filter-pill.is-active {
       background: var(--primary-soft);
       border-color: var(--primary);
       color: var(--primary-dark);
+    }
+    .filter-pill.is-active.continuous {
+      background: var(--teal-soft);
+      border-color: var(--teal);
+      color: var(--teal);
     }
     .filter-pill.is-active.pending {
       background: #fef3c7;
@@ -377,6 +400,11 @@
       font-size: 12px;
       font-weight: 700;
     }
+    .filter-bar.continuous-mode {
+      background: var(--teal-soft);
+      border-color: var(--teal-border);
+      color: var(--teal);
+    }
     .filter-bar.pending-mode {
       background: #fef3c7;
       border-color: #fde68a;
@@ -388,6 +416,10 @@
       border-color: #93c5fd;
       color: var(--primary-dark);
       background: #fff;
+    }
+    .filter-bar.continuous-mode button {
+      border-color: var(--teal);
+      color: var(--teal);
     }
     .filter-bar.pending-mode button {
       border-color: #f59e0b;
@@ -405,8 +437,11 @@
       letter-spacing: 0.06em;
       text-transform: uppercase;
       color: var(--muted);
-      margin: 12px 0 4px;
+      margin: 14px 0 4px;
       font-weight: 700;
+    }
+    .section-title.continuous-title {
+      color: var(--teal);
     }
     .person {
       display: grid;
@@ -576,6 +611,9 @@
               <span class="total-lbl">Da approvare</span>
             </button>
           </div>
+          <button id="openContinuousBtn" type="button" class="continuous-home-btn" aria-label="Apri solo pionieri continuativi">
+            Pionieri continuativi: <span id="homeContinuousCount">0</span>
+          </button>
           <div class="tap-hint">Tocca un riquadro per aprire l'elenco filtrato</div>
           <div class="split-row">
             <span id="home15Count" class="split-pill">15 ore: 0</span>
@@ -636,11 +674,12 @@
 
       <main class="card" style="margin-top: 10px;">
         <h1 id="pageTitle">Pionieri Ausiliari PN Comina</h1>
-        <div id="totalBox" class="total-box">Totale Pionieri: 0 (15h: 0 · 30h: 0) · Da approvare: 0</div>
+        <div id="totalBox" class="total-box">Totale Pionieri: 0 (15h: 0 · 30h: 0) · Continuativi: 0 · Da approvare: 0</div>
 
         <div class="filter-pills" role="group" aria-label="Filtri sezione">
           <button id="filterAllBtn" type="button" class="filter-pill is-active">Tutti</button>
           <button id="filterApprovedBtn" type="button" class="filter-pill">Approvati</button>
+          <button id="filterContinuousBtn" type="button" class="filter-pill continuous">Continuativi</button>
           <button id="filterPendingBtn" type="button" class="filter-pill pending">Da approvare</button>
         </div>
 
@@ -653,6 +692,7 @@
           <input id="nameInput" type="text" placeholder="Nome e cognome" autocomplete="off" />
           <select id="sectionSelect" aria-label="Sezione">
             <option value="approved">Pionieri</option>
+            <option value="continuous">Continuativi</option>
             <option value="pending">Da approvare</option>
           </select>
           <button type="submit" class="primary">Aggiungi</button>
@@ -661,6 +701,11 @@
         <div id="approvedSection">
           <div class="section-title">Pionieri</div>
           <div id="approvedList"></div>
+        </div>
+
+        <div id="continuousSection">
+          <div class="section-title continuous-title">Pionieri continuativi</div>
+          <div id="continuousList"></div>
         </div>
 
         <div id="pendingSection">
@@ -737,12 +782,15 @@
         const sectionSelect = document.getElementById("sectionSelect");
         const filterAllBtn = document.getElementById("filterAllBtn");
         const filterApprovedBtn = document.getElementById("filterApprovedBtn");
+        const filterContinuousBtn = document.getElementById("filterContinuousBtn");
         const filterPendingBtn = document.getElementById("filterPendingBtn");
         const filterBar = document.getElementById("filterBar");
         const filterLabel = document.getElementById("filterLabel");
         const approvedSection = document.getElementById("approvedSection");
+        const continuousSection = document.getElementById("continuousSection");
         const pendingSection = document.getElementById("pendingSection");
         const homeApprovedCount = document.getElementById("homeApprovedCount");
+        const homeContinuousCount = document.getElementById("homeContinuousCount");
         const homePendingCount = document.getElementById("homePendingCount");
         const home15Count = document.getElementById("home15Count");
         const home30Count = document.getElementById("home30Count");
@@ -756,10 +804,11 @@
         const pageTitle = document.getElementById("pageTitle");
         const totalBox = document.getElementById("totalBox");
         const approvedList = document.getElementById("approvedList");
+        const continuousList = document.getElementById("continuousList");
         const pendingList = document.getElementById("pendingList");
 
         let currentYm = "2027-01";
-        let state = { approved: [], pending: [] };
+        let state = { approved: [], continuous: [], pending: [] };
         let viewFilter = "all";
 
         function setSelects(ym) {
@@ -799,10 +848,11 @@
             const parsed = raw ? JSON.parse(raw) : null;
             state = {
               approved: parsed && Array.isArray(parsed.approved) ? parsed.approved.map(normalizePerson) : [],
+              continuous: parsed && Array.isArray(parsed.continuous) ? parsed.continuous.map(normalizePerson) : [],
               pending: parsed && Array.isArray(parsed.pending) ? parsed.pending.map(normalizePerson) : []
             };
           } catch (e) {
-            state = { approved: [], pending: [] };
+            state = { approved: [], continuous: [], pending: [] };
           }
         }
 
@@ -833,25 +883,39 @@
 
         function applyFilterUI() {
           const onlyApproved = viewFilter === "approved";
+          const onlyContinuous = viewFilter === "continuous";
           const onlyPending = viewFilter === "pending";
-          const hasFilter = onlyApproved || onlyPending;
+          const hasFilter = onlyApproved || onlyContinuous || onlyPending;
 
-          approvedSection.hidden = onlyPending;
-          pendingSection.hidden = onlyApproved;
+          approvedSection.hidden = hasFilter && !onlyApproved;
+          continuousSection.hidden = hasFilter && !onlyContinuous;
+          pendingSection.hidden = hasFilter && !onlyPending;
+
           filterBar.hidden = !hasFilter;
+          filterBar.classList.toggle("continuous-mode", onlyContinuous);
           filterBar.classList.toggle("pending-mode", onlyPending);
 
           filterAllBtn.classList.toggle("is-active", viewFilter === "all");
           filterApprovedBtn.classList.toggle("is-active", onlyApproved);
+          filterContinuousBtn.classList.toggle("is-active", onlyContinuous);
           filterPendingBtn.classList.toggle("is-active", onlyPending);
 
           if (onlyApproved) {
             filterLabel.textContent = "Filtro attivo: solo Pionieri approvati";
             sectionSelect.value = "approved";
+          } else if (onlyContinuous) {
+            filterLabel.textContent = "Filtro attivo: solo Pionieri continuativi";
+            sectionSelect.value = "continuous";
           } else if (onlyPending) {
             filterLabel.textContent = "Filtro attivo: solo Da approvare";
             sectionSelect.value = "pending";
           }
+        }
+
+        function nextSectionKey(currentKey) {
+          if (currentKey === "approved") return "continuous";
+          if (currentKey === "continuous") return "pending";
+          return "approved";
         }
 
         function renderSection(container, list, sectionKey) {
@@ -893,10 +957,10 @@
             const moveBtn = document.createElement("button");
             moveBtn.type = "button";
             moveBtn.textContent = "⇄";
-            moveBtn.title = "Sposta sezione";
+            moveBtn.title = "Sposta alla sezione successiva";
             moveBtn.addEventListener("click", function () {
               const moved = state[sectionKey].splice(idx, 1)[0];
-              const target = sectionKey === "approved" ? "pending" : "approved";
+              const target = nextSectionKey(sectionKey);
               state[target].push(moved);
               saveState();
               render();
@@ -925,17 +989,20 @@
           const label = formatMonthLabel(currentYm);
           pageTitle.textContent = "Pionieri Ausiliari PN Comina — " + label;
           renderSection(approvedList, state.approved, "approved");
+          renderSection(continuousList, state.continuous, "continuous");
           renderSection(pendingList, state.pending, "pending");
           applyFilterUI();
 
           const approvedCount = state.approved.length;
+          const continuousCount = state.continuous.length;
           const pendingCount = state.pending.length;
           const count15 = state.approved.filter(function (p) { return Number(p.hours) === 15; }).length;
           const count30 = state.approved.filter(function (p) { return Number(p.hours) === 30; }).length;
           const approvedHours = state.approved.reduce(function (sum, p) { return sum + (Number(p.hours) || 0); }, 0);
 
-          totalBox.textContent = "Totale Pionieri: " + approvedCount + " (15h: " + count15 + " · 30h: " + count30 + ") · Da approvare: " + pendingCount;
+          totalBox.textContent = "Totale Pionieri: " + approvedCount + " (15h: " + count15 + " · 30h: " + count30 + ") · Continuativi: " + continuousCount + " · Da approvare: " + pendingCount;
           homeApprovedCount.textContent = String(approvedCount);
+          homeContinuousCount.textContent = String(continuousCount);
           homePendingCount.textContent = String(pendingCount);
           home15Count.textContent = "15 ore: " + count15;
           home30Count.textContent = "30 ore: " + count30;
@@ -1020,6 +1087,7 @@
         function exportCsv() {
           const rows = [["Mese", "Sezione", "Nome", "Ore"]];
           state.approved.forEach(function (p) { rows.push([currentYm, "Pionieri", p.name, p.hours]); });
+          state.continuous.forEach(function (p) { rows.push([currentYm, "Pionieri continuativi", p.name, p.hours]); });
           state.pending.forEach(function (p) { rows.push([currentYm, "Da approvare", p.name, p.hours]); });
           const csv = rows.map(function (r) {
             return r.map(function (v) { return '"' + String(v).replace(/"/g, '""') + '"'; }).join(";");
@@ -1033,6 +1101,7 @@
             group: "Pionieri Ausiliari PN Comina",
             month: currentYm,
             approved: state.approved,
+            continuous: state.continuous,
             pending: state.pending
           };
           download(JSON.stringify(payload, null, 2), "pionieri-pn-comina-" + currentYm + ".json", "application/json");
@@ -1051,6 +1120,7 @@
               }
               state = {
                 approved: (d.approved || []).map(normalizePerson).filter(function (p) { return p.name; }),
+                continuous: (d.continuous || []).map(normalizePerson).filter(function (p) { return p.name; }),
                 pending: (d.pending || []).map(normalizePerson).filter(function (p) { return p.name; })
               };
               saveState();
@@ -1075,6 +1145,7 @@
             const doc = new window.jspdf.jsPDF({ unit: "pt", format: "a4" });
             const label = formatMonthLabel(currentYm);
             const allApproved = state.approved || [];
+            const allContinuous = state.continuous || [];
             const allPending = state.pending || [];
             const count15 = allApproved.filter(function (p) { return Number(p.hours) === 15; }).length;
             const count30 = allApproved.filter(function (p) { return Number(p.hours) === 30; }).length;
@@ -1083,14 +1154,15 @@
             doc.setTextColor(15, 23, 42);
             doc.text("Pionieri Ausiliari PN Comina — " + label, 40, 48);
             doc.setFontSize(11);
-            doc.text("Totale Pionieri: " + allApproved.length + " (15h: " + count15 + " · 30h: " + count30 + ") · Da approvare: " + allPending.length, 40, 66);
+            doc.text("Totale Pionieri: " + allApproved.length + " (15h: " + count15 + " · 30h: " + count30 + ") · Continuativi: " + allContinuous.length + " · Da approvare: " + allPending.length, 40, 66);
 
             let y = 98;
             [
-              { title: "Pionieri", items: allApproved, isPending: false },
-              { title: "Da approvare", items: allPending, isPending: true }
+              { title: "Pionieri", items: allApproved, color: [30, 58, 138], divider: false },
+              { title: "Pionieri continuativi", items: allContinuous, color: [15, 118, 110], divider: true },
+              { title: "Da approvare", items: allPending, color: [146, 64, 14], divider: true }
             ].forEach(function (sec) {
-              if (sec.isPending) {
+              if (sec.divider) {
                 y += 14;
                 if (y > 720) { doc.addPage(); y = 52; }
                 doc.setDrawColor(203, 213, 225);
@@ -1098,7 +1170,7 @@
                 y += 26;
               }
               doc.setFontSize(12);
-              doc.setTextColor(sec.isPending ? 146 : 30, sec.isPending ? 64 : 58, sec.isPending ? 14 : 138);
+              doc.setTextColor(sec.color[0], sec.color[1], sec.color[2]);
               doc.text(sec.title + " (" + sec.items.length + ")", 40, y);
               y += 18;
               doc.setFontSize(11);
@@ -1140,9 +1212,11 @@
         importBtn.addEventListener("click", function () { closeExportMenu(); importInput.click(); });
         importInput.addEventListener("change", importJson);
         document.getElementById("openApprovedBtn").addEventListener("click", function () { showScreen("list", "approved"); });
+        document.getElementById("openContinuousBtn").addEventListener("click", function () { showScreen("list", "continuous"); });
         document.getElementById("openPendingBtn").addEventListener("click", function () { showScreen("list", "pending"); });
         filterAllBtn.addEventListener("click", function () { setFilter("all"); });
         filterApprovedBtn.addEventListener("click", function () { setFilter(viewFilter === "approved" ? "all" : "approved"); });
+        filterContinuousBtn.addEventListener("click", function () { setFilter(viewFilter === "continuous" ? "all" : "continuous"); });
         filterPendingBtn.addEventListener("click", function () { setFilter(viewFilter === "pending" ? "all" : "pending"); });
         document.getElementById("showAllSectionsBtn").addEventListener("click", function () { setFilter("all"); });
         document.getElementById("backHomeBtn").addEventListener("click", function () { showScreen("home"); });
@@ -1159,7 +1233,9 @@
           const nameInput = document.getElementById("nameInput");
           const name = nameInput.value.trim();
           if (!name) return;
-          const target = sectionSelect.value === "pending" ? "pending" : "approved";
+          const target = sectionSelect.value === "pending"
+            ? "pending"
+            : (sectionSelect.value === "continuous" ? "continuous" : "approved");
           state[target].push(normalizePerson({ name: name, hours: 15 }));
           nameInput.value = "";
           saveState();
@@ -1176,6 +1252,7 @@
             const parsed = JSON.parse(raw);
             state = {
               approved: (parsed.approved || []).map(normalizePerson),
+              continuous: (parsed.continuous || []).map(normalizePerson),
               pending: (parsed.pending || []).map(normalizePerson)
             };
             saveState();
@@ -1188,7 +1265,7 @@
         document.getElementById("clearBtn").addEventListener("click", function () {
           closeExportMenu();
           if (!confirm("Svuotare i dati del mese corrente?")) return;
-          state = { approved: [], pending: [] };
+          state = { approved: [], continuous: [], pending: [] };
           saveState();
           render();
         });
